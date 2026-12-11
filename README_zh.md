@@ -1,14 +1,15 @@
-# JMangaBench_Hard v1.0：日文漫画难文字 OCR 评测集
+# JMangaBench_Hard v1.1：日文漫画难文字 OCR 评测集
 
 [English](README.md) | [中文](README_zh.md) · [交互式榜单](https://muscgab.github.io/JMangaBench_Hard/) · 数据集（图片）：[Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) · [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard)
 
 JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/muscgab/JMangaBench_Read) 不收录或很少出现的文字上的表现：画进画面里的拟声词、风格化与装饰字体、标题和手写字。它是 Read 的姊妹集，页面池、归一化规则和参评模型设置都与 Read 相同。
 
-- 3,015 个文字框，来自 1,339 页、1,339 位画师（每位画师一页）。
+- 2,980 个文字框，来自 1,337 页、1,337 位画师（每位画师一页）。
 - 全部页面首次发布于 2025-10-01 至 2026-10-01。
-- 标签来自三个带图像工具的 LLM 识别器和人工审核，其中 854 框由人工裁定。
+- 标签来自三个带图像工具的 LLM 识别器和人工审核，其中 850 框由人工裁定。
 - 只收有唯一公认读法的框；两种及以上读法都能同样解释图像的框一律删除。
 - 在一张 RTX 4070 上测准确率和速度。
+- v1.1（2026-12-12）：复核 80 个被指出的框后，改正 37 个标签、删除 35 个框，全部成绩重算（见[版本记录](#版本记录)）。
 
 > **说明：** 本集只收难例。分数反映的是模型在极端情况下的表现，不代表日常读漫画时的真实水平。一般页面上的文字以普通对白和旁白为主，这部分请看 [JMangaBench_Read](https://github.com/muscgab/JMangaBench_Read)。
 
@@ -16,44 +17,44 @@ JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/musc
 
 ## 排行榜
 
-按得分排名（1 − 归一化编辑距离的平均值，定义见[评分](#评分)）。3,015 框，RTX 4070。
+按得分排名（1 − 归一化编辑距离的平均值，定义见[评分](#评分)）。2,980 框（v1.1），RTX 4070。
 
 | # | 模型 | 架构 | 参数量 | 得分 ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ | 逐张 ms ↓ | 最大吞吐 img/s ↑ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Hayai v2.7 Supernova p256 | AR | 158M | **96.10** | 4.76 | 88.76 | 88.49 | 36.2 | 363 (b32) |
-| 2 | manga-ocr-ar-experimental † ‡ | AR | 131M | **95.98** | 4.75 | 88.52 | 88.26 | 30.1 | 197 (b20) |
-| 3 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | AR (VLM) | 959M | **91.87** | 9.21 | 78.57 | 69.55 | — | — |
-| 4 | manga-ocr-base-CPT-flex † ¶ | AR | 111M | **90.17** | 11.16 | 74.73 | 74.43 | 6.4 | 346 (b24) |
-| 5 | manga-ocr-nar-small † | NAR | 54M | **89.95** | 11.15 | 73.03 | 72.77 | 6.9 | 394 (b10) |
-| 6 | manga-ocr-charspot-small † ◇ | CharDet | 11M | **89.80** | 11.50 | 73.90 | 73.37 | 7.1 | 283 (b256) |
-| 7 | Hayai v2.5 Nova p256 | AR | 157M | **88.87** | 11.61 | 72.34 | 71.87 | 45.4 | 301 (b40) |
-| 8 | Preview † | NAR | 196M | **88.78** | 12.72 | 71.04 | 69.62 | 38.4 | 138 (b16) |
-| 9 | manga-ocr-nar-small-distil † ∥ | NAR | 30M | **87.46** | 14.16 | 68.99 | 68.72 | 6.4 | 393 (b10) |
-| 10 | manga-ocr-charspot-nano † ◇ | CharDet | 1.7M | **85.01** | 17.78 | 65.07 | 64.54 | 4.5 | 341 (b128) |
-| 11 | Hayai v2.1 | AR | 156M | **83.62** | 17.09 | 62.59 | 60.36 | 85.0 | 114 (b128) |
-| 12 | baberuOCR v1.2 | AR | 113M | **81.84** | 20.67 | 63.42 | 60.90 | 76.5 | 136 (b192) |
-| 13 | mangaOCR | AR | 111M | **55.67** | 48.33 | 31.24 | 29.68 | 60.5 | 74 (b64) |
-| – | GPT-6.1 Sol * | LLM | — | 97.47 | 2.47 | 93.60 | 93.27 | — | — |
-| – | Claude Opus 5.5 * | LLM | — | 94.38 | 5.61 | 86.00 | 85.41 | — | — |
-| – | GPT-6.1 Terra * | LLM | — | 92.81 | 6.89 | 84.58 | 83.65 | — | — |
+| 1 | Hayai v2.7 Supernova p256 | AR | 158M | **96.76** | 4.14 | 90.70 | 90.44 | 36.2 | 363 (b32) |
+| 2 | manga-ocr-ar-experimental † ‡ | AR | 131M | **96.55** | 4.22 | 90.10 | 89.83 | 30.1 | 197 (b20) |
+| 3 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | AR (VLM) | 959M | **92.37** | 8.75 | 79.90 | 70.57 | — | — |
+| 4 | manga-ocr-base-CPT-flex † ¶ | AR | 111M | **90.59** | 10.76 | 75.64 | 75.34 | 6.4 | 346 (b24) |
+| 5 | manga-ocr-nar-small † | NAR | 54M | **90.42** | 10.71 | 74.16 | 73.89 | 6.9 | 394 (b10) |
+| 6 | manga-ocr-charspot-small † ◇ | CharDet | 11M | **90.30** | 11.01 | 75.17 | 74.60 | 7.1 | 283 (b256) |
+| 7 | Hayai v2.5 Nova p256 | AR | 157M | **89.15** | 11.36 | 73.05 | 72.58 | 45.4 | 301 (b40) |
+| 8 | Preview † | NAR | 196M | **89.12** | 12.38 | 71.81 | 70.37 | 38.4 | 138 (b16) |
+| 9 | manga-ocr-nar-small-distil † ∥ | NAR | 30M | **87.83** | 13.80 | 69.87 | 69.56 | 6.4 | 393 (b10) |
+| 10 | manga-ocr-charspot-nano † ◇ | CharDet | 1.7M | **85.32** | 17.49 | 65.97 | 65.44 | 4.5 | 341 (b128) |
+| 11 | Hayai v2.1 | AR | 156M | **83.95** | 16.78 | 63.26 | 60.97 | 85.0 | 114 (b128) |
+| 12 | baberuOCR v1.2 | AR | 113M | **82.06** | 20.44 | 63.93 | 61.41 | 76.5 | 136 (b192) |
+| 13 | mangaOCR | AR | 111M | **55.78** | 48.16 | 31.41 | 29.83 | 60.5 | 74 (b64) |
+| – | GPT-6.1 Sol * | LLM | — | 97.49 | 2.45 | 93.46 | 93.12 | — | — |
+| – | Claude Opus 5.5 * | LLM | — | 94.19 | 5.77 | 85.50 | 84.90 | — | — |
+| – | GPT-6.1 Terra * | LLM | — | 92.50 | 7.18 | 83.66 | 82.72 | — | — |
 
 <details><summary>更多模型</summary>
 
 | # | 模型 | 架构 | 参数量 | 得分 ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ | 逐张 ms ↓ | 最大吞吐 img/s ↑ |
 |---|---|---|---|---|---|---|---|---|---|
-| – | ns3-98k † | AR | 131M | **96.73** | 3.71 | 90.48 | 90.22 | 9.5 | 300 (b12) |
-| – | nar-small-R16 † △ | NAR | 54M | **93.92** | 7.21 | 82.89 | 82.62 | 6.9 | 349 (b16) |
-| – | Hayai v2.5 Nova p384 | AR | 157M | **88.48** | 11.96 | 72.31 | 71.91 | 46.1 | 233 (b48) |
-| – | Hayai v2.5 Nova p512 | AR | 157M | **88.35** | 12.11 | 71.71 | 71.31 | 48.8 | 143 (b16) |
+| – | ns3-98k † | AR | 131M | **97.38** | 3.09 | 92.42 | 92.15 | 9.5 | 300 (b12) |
+| – | nar-small-R16 † △ | NAR | 54M | **94.43** | 6.74 | 84.33 | 84.06 | 6.9 | 349 (b16) |
+| – | Hayai v2.5 Nova p384 | AR | 157M | **88.87** | 11.60 | 73.19 | 72.79 | 46.1 | 233 (b48) |
+| – | Hayai v2.5 Nova p512 | AR | 157M | **88.64** | 11.84 | 72.35 | 71.95 | 48.8 | 143 (b16) |
 
 **分板块完全匹配率**
 
-| 模型 | 三家一致 (2,161) | 人工裁定 (854) | 拟声字 (1,835) | 手写 (1,056) | 调整过框 (75) |
+| 模型 | 三家一致 (2,130) | 人工裁定 (850) | 拟声字 (1,818) | 手写 (1,039) | 调整过框 (75) |
 |---|---|---|---|---|---|
-| ns3-98k | 94.77 | 79.63 | 90.95 | 90.15 | 73.33 |
-| nar-small-R16 | 90.10 | 64.64 | 83.11 | 83.43 | 60.00 |
-| Hayai v2.5 Nova p384 | 81.58 | 48.83 | 68.99 | 77.37 | 49.33 |
-| Hayai v2.5 Nova p512 | 81.44 | 47.07 | 68.77 | 75.95 | 42.67 |
+| ns3-98k | 96.06 | 83.29 | 93.12 | 91.82 | 77.33 |
+| nar-small-R16 | 91.31 | 66.82 | 84.71 | 84.70 | 62.67 |
+| Hayai v2.5 Nova p384 | 82.35 | 50.24 | 69.80 | 78.44 | 50.67 |
+| Hayai v2.5 Nova p512 | 82.21 | 47.65 | 69.42 | 76.61 | 44.00 |
 
 </details>
 
@@ -65,27 +66,27 @@ JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/musc
 - ◇ 字符检测加学习到的阅读顺序，没有文本解码器。
 - △ nar-small-R16：作者的实验模型（[muscgab/manga-ocr-nar-small](https://huggingface.co/muscgab/manga-ocr-nar-small/tree/r16) 的 `r16` 分支），列出但不排名。
 - ※ PaddleOCR-VL-1.6 manga LoRA v6：[sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6) 的 `v6` 目录（commit 57e7c650），在 [PaddlePaddle/PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) 上微调；训练数据包括 Manga109-s 与 COO。只测准确率（2026-11-10 加入）：在 Ascend 910B NPU 上以 bf16 运行，加载与生成用其模型卡的代码（每批 16 框、贪心解码、最多 80 个新 token；没有输出达到上限）。未测速度，因此速度各列为空，图中也没有它。裁图与其他模型一样原样输入（其模型卡建议留 12% 边距）。
-- \* LLM 识别器。三家一致的读法直接构成 2,161 个标签，人工审核时也展示了它们的读法，所以这几行只作参考、不排名。在 854 个人工裁定框上：GPT-6.1 Sol 得分 91.08 / EM 77.40，Claude Opus 5.5 80.16 / EM 50.59，GPT-6.1 Terra 74.62 / EM 45.55。
+- \* LLM 识别器。三家一致的读法直接构成 2,130 个标签，人工审核时也展示了它们的读法，所以这几行只作参考、不排名。在 850 个人工裁定框上：GPT-6.1 Sol 得分 91.21 / EM 77.06，Claude Opus 5.5 79.62 / EM 49.18，GPT-6.1 Terra 73.70 / EM 42.71。
 - PaddleOCR-VL-For-Manga（在 Read 榜单上）本版本未测。
 - 准确率各列用 batch 1 的输出（PaddleOCR-VL-1.6 manga LoRA v6 为每批 16 框，见 ※）。EM NFKC：只做 Unicode NFKC 后的全匹配率，供参考。`bN`：最大吞吐时的 batch 大小。
 
 ### 各板块 EM
 
-| 模型 | 三家一致 (2,161) | 人工裁定 (854) | 拟声字 (1,835) | 手写 (1,056) | 调整过框 (75) |
+| 模型 | 三家一致 (2,130) | 人工裁定 (850) | 拟声字 (1,818) | 手写 (1,039) | 调整过框 (75) |
 |---|---|---|---|---|---|
-| Hayai v2.7 Supernova p256 | 94.12 | 75.18 | 89.75 | 87.88 | 69.33 |
-| manga-ocr-ar-experimental | 94.26 | 74.00 | 89.26 | 88.07 | 70.67 |
-| PaddleOCR-VL-1.6 manga LoRA v6 | 86.58 | 58.31 | 79.89 | 76.70 | 50.67 |
-| manga-ocr-base-CPT-flex | 83.20 | 53.28 | 73.02 | 78.12 | 60.00 |
-| manga-ocr-nar-small | 82.05 | 50.23 | 71.06 | 76.80 | 52.00 |
-| manga-ocr-charspot-small | 82.14 | 53.04 | 72.32 | 77.56 | 48.00 |
-| Hayai v2.5 Nova p256 | 81.30 | 49.65 | 69.37 | 77.08 | 48.00 |
-| Preview | 80.10 | 48.13 | 69.43 | 74.43 | 50.67 |
-| manga-ocr-nar-small-distil | 78.39 | 45.20 | 66.70 | 73.86 | 41.33 |
-| manga-ocr-charspot-nano | 74.32 | 41.69 | 61.53 | 71.78 | 42.67 |
-| Hayai v2.1 | 72.24 | 38.17 | 58.58 | 67.99 | 40.00 |
-| baberuOCR v1.2 | 72.98 | 39.23 | 61.85 | 65.62 | 45.33 |
-| mangaOCR | 38.45 | 13.00 | 23.00 | 43.37 | 17.33 |
+| Hayai v2.7 Supernova p256 | 95.45 | 78.82 | 91.86 | 89.70 | 73.33 |
+| manga-ocr-ar-experimental | 95.40 | 76.82 | 91.09 | 89.32 | 73.33 |
+| PaddleOCR-VL-1.6 manga LoRA v6 | 87.56 | 60.71 | 81.63 | 77.48 | 53.33 |
+| manga-ocr-base-CPT-flex | 84.13 | 54.35 | 74.09 | 78.83 | 62.67 |
+| manga-ocr-nar-small | 83.10 | 51.76 | 72.28 | 77.86 | 54.67 |
+| manga-ocr-charspot-small | 83.24 | 54.94 | 73.49 | 79.11 | 50.67 |
+| Hayai v2.5 Nova p256 | 82.02 | 50.59 | 70.02 | 77.96 | 49.33 |
+| Preview | 81.08 | 48.59 | 70.19 | 75.26 | 52.00 |
+| manga-ocr-nar-small-distil | 79.39 | 46.00 | 67.49 | 74.98 | 42.67 |
+| manga-ocr-charspot-nano | 75.16 | 42.94 | 62.27 | 73.05 | 44.00 |
+| Hayai v2.1 | 72.96 | 38.94 | 59.19 | 68.82 | 41.33 |
+| baberuOCR v1.2 | 73.62 | 39.65 | 62.54 | 65.83 | 46.67 |
+| mangaOCR | 38.83 | 12.82 | 23.21 | 43.50 | 18.67 |
 
 ### 准确率与速度
 
@@ -104,9 +105,9 @@ JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/musc
 | 规则 | 取值 |
 |---|---|
 | 发布时间 | 2025-10-01 至 2026-10-01 |
-| 画师 | 每位画师一页，共 1,339 位 |
+| 画师 | 每位画师一页，共 1,337 位 |
 | 颜色 | 黑白 |
-| 内容分级 | general 1,863 框、sensitive 376、questionable 131、explicit 645 |
+| 内容分级 | general 1,840 框、sensitive 374、questionable 129、explicit 637 |
 | 语言 | 日文 |
 | 排除的画师 | 公开声明禁止转载或禁止 AI 使用的画师 |
 
@@ -115,13 +116,15 @@ JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/musc
 ### 与 JMangaBench_Read 的关系
 
 - 与 Read v1.3.3（主集和 SFX 集）没有共用的框；已在这两个集合里的框在选候选时就去掉了。
-- 905 页在 Read 主集里也有框（其中 361 页属于 Read v1.2，544 页属于 v1.3），176 页在 Read SFX 集里有框。同一页上的不同框分属不同集合。
+- 904 页在 Read 主集里也有框（其中 361 页属于 Read v1.2，543 页属于 v1.3），176 页在 Read SFX 集里有框。同一页上的不同框分属不同集合。
 
 ### 与 AnimeText 的重合
 
 本评测集页面 ID 最小为 10,055,261。[AnimeText](https://huggingface.co/datasets/deepghs/AnimeText) 的图片 ID 最大为 8,475,567，[animetext-ocr](https://huggingface.co/datasets/JustANormalTinkerer/animetext-ocr) 的来源图片 ID 最大为 8,475,560，没有共用页面（数据集版本 2026-10-04）。
 
 ### 选框
+
+下文判定规则和人工审核中的计数是构建 v1.0（3,015 框）时的数字，其他计数是 v1.1 的。见[版本记录](#版本记录)。
 
 **1. 检测。** 沿用 Read 的候选池：AnimeText YOLO12x 检测器，置信度 ≥ 0.425，嵌套框保留较小的一个；general 页保留全部框，其他页最多随机保留 8 个框。
 
@@ -131,10 +134,10 @@ JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/musc
 
 | 类别 | 框数 |
 |---|---|
-| 拟声词、标题和艺术字 | 2,386 |
-| 特大拟声词和大标题（Read 作为大型装饰文字排除） | 188 |
-| 艺术字或手写的场景文字（标志、招牌、屏幕） | 114 |
-| 手写台词 | 261 |
+| 拟声词、标题和艺术字 | 2,359 |
+| 特大拟声词和大标题（Read 作为大型装饰文字排除） | 186 |
+| 艺术字或手写的场景文字（标志、招牌、屏幕） | 113 |
+| 手写台词 | 256 |
 | 其他手写文字（旁注、旁白、标牌） | 66 |
 
 ### 标注
@@ -185,28 +188,28 @@ JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/musc
 
 **调整过的框。** 75 个保留框的检测框截掉了部分文字或框进了无关文字，审核者重画了框，并从整页按新框重新裁图。`gt.jsonl` 同时保留最终框（`xyxy`）和检测框（`xyxy_yolo`）。
 
-**重复文字。** 同一页上画了多次的相同文字作为不同的框分别保留：236 组，532 框。
+**重复文字。** 同一页上画了多次的相同文字作为不同的框分别保留：238 组，537 框。
 
 ### 板块
 
 | 板块 | 定义 | 框数 |
 |---|---|---|
-| all | 全部框 | 3,015 |
-| agreed | 三家读法一致，标签未逐框核对 | 2,161 |
-| human | 人工裁定的标签 | 854 |
+| all | 全部框 | 2,980 |
+| agreed | 三家读法一致，标签未逐框核对 | 2,130 |
+| human | 人工裁定的标签（v1.0 审核与 v1.1 复核） | 850 |
 | box adjusted | 审核时重画了框 | 75 |
-| sfx lettering | 三家视觉风格的多数票 | 1,835 |
-| handwritten | 同上 | 1,056 |
+| sfx lettering | 三家视觉风格的多数票 | 1,818 |
+| handwritten | 同上 | 1,039 |
 | decorative font | 同上 | 73 |
-| printed | 同上 | 51 |
-| vertical / horizontal / curved or diagonal | 方向的多数票 | 1,842 / 670 / 501（另有 2 框 mixed） |
+| printed | 同上 | 50 |
+| vertical / horizontal / curved or diagonal | 方向的多数票 | 1,816 / 669 / 493（另有 2 框 mixed） |
 
-标签都很短：中位数 3 字，5 字及以上的 572 框，最长 32 字。
+标签都很短：中位数 3 字，5 字及以上的 560 框，最长 32 字。
 
 ### 开发用途说明
 
 - 页面池和本评测集的图片都没有用于训练作者的模型。这些页面是否也出现在训练用的其他公开漫画合集中，未做检查。
-- 19 个框曾在作者的"Sol 手写"开发集中（见 Read 的 README），另有 499 页与该开发集共页（框不同）。
+- 19 个框曾在作者的"Sol 手写"开发集中（见 Read 的 README），另有 498 页与该开发集共页（框不同）。
 - 页面池的汇总统计用于设计作者的合成训练数据（见 Read 的 README）。
 - 构建过程中，作者在一份 2,693 框的快照（2026-11-01）上跑过自己的模型和其他模型，用于检查标签。没有在这份快照上训练、选择或调整任何模型。
 
@@ -229,10 +232,10 @@ $$s_i = 1 - \frac{\mathrm{ED}(p_i, g_i)}{\max(|p_i|, |g_i|)}, \qquad \text{得�
 
 | 指标 | 方法 |
 |---|---|
-| 逐张延迟 | batch 1，单进程；20 张预热后，对全部 3,015 张裁图取平均 |
+| 逐张延迟 | batch 1，单进程；20 张预热后，对 v1.0 全部 3,015 张裁图取平均（v1.1 未重测） |
 | 最大吞吐 | 512 张裁图；预处理在 4 个工作进程中与 GPU 并行（主进程 3 线程）；batch 大小搜索到显存上限；在最佳 batch 上跑 3 次取中位数 |
 
-不设整页延迟列：本评测集每页平均只收 2.25 个框，按页组 batch 不能代表真实的一页。速度不能和 Read 榜单比较，Read 在 RTX 2080 Ti 上测速。
+不设整页延迟列：本评测集每页平均只收 2.23 个框，按页组 batch 不能代表真实的一页。速度不能和 Read 榜单比较，Read 在 RTX 2080 Ti 上测速。
 
 ## 参评模型
 
@@ -258,14 +261,14 @@ $$s_i = 1 - \frac{\mathrm{ED}(p_i, g_i)}{\max(|p_i|, |g_i|)}, \qquad \text{得�
 
 manga-ocr-ar-experimental、manga-ocr-nar-small、nar-small-R16、manga-ocr-nar-small-distil、manga-ocr-charspot-small、manga-ocr-charspot-nano、manga-ocr-base-CPT-flex 和 Preview 是本评测集作者的模型。
 
-- 标签来自三个第三方 LLM 和人工审核。审核界面只展示 LLM 读法，不展示任何 OCR 模型的输出。
-- 选框和标注都没有用到任何 OCR 模型的输出。
+- 标签来自三个第三方 LLM 和人工审核。v1.0 的审核界面只展示 LLM 读法，不展示任何 OCR 模型的输出。v1.1 复核时展示了问题清单里一个 OCR 模型的读法和建议修正（见[版本记录](#版本记录)）。
+- 选框和 v1.0 标注都没有用到任何 OCR 模型的输出。v1.1 复核的 80 个框是按一个 OCR 模型的读法与标签不同挑出来的。
 - 所有模型的预测、评分脚本和测速脚本都公开。
 
 ## 局限
 
-- 2,161 个一致标签没有逐框核对，也没有做随机抽检。
-- 1,169 个审核框全部由一个人审核。两家读法一致时预填了该读法。
+- 2,130 个一致标签没有逐框核对，也没有做随机抽检。
+- v1.0 审核队列的 1,169 框和 v1.1 复核的 80 框都由同一个人审核。两家读法一致时预填了该读法。
 - "唯一公认读法"的删除规则由 LLM 标记和一位审核者执行；换一位审核者，界线可能不同，尤其是大小假名和重复符号。
 - 审核时展示了 LLM 读法，所以即使在人工裁定的框上，LLM 各行也偏高。
 - 候选来自 GPT-6.1 Sol 的初筛；它判为读不出或破损的框不在集中。
@@ -284,18 +287,28 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 
 | 位置 | 内容 |
 |---|---|
-| `data/gt.jsonl` | 标签与元数据，3,015 框 |
+| `data/gt.jsonl` | 标签与元数据，2,980 框（v1.1） |
+| `data/changes_v1.1.jsonl` | v1.1 复核的 80 框：处理方式（`relabel` 改标签 / `remove` 删除 / `keep` 保留）、新旧标签 |
 | `data/llm_readings.jsonl` | 每框的三家 LLM 读法 |
 | `data/predictions/` | 所有参评模型的输出（batch 1；PaddleOCR-VL-1.6 manga LoRA v6 为每批 16 框） |
 | `eval/` | 评分脚本和 RIN 归一化代码 |
 | `speed/` | 测速脚本 |
 | `results/` | 各模型原始测速结果（逐张延迟和最大吞吐搜索） |
 | `figures/`、`docs/` | 图表脚本、静态图和交互式榜单 |
-| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | 原分辨率裁图：`crops/<key>.png`，附 `crops/metadata.jsonl` |
+| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | 原分辨率裁图：`crops/<key>.png`，附 `crops/metadata.jsonl`（仍是 v1.0：3,015 张裁图和 v1.0 标签；v1.1 请用 `data/gt.jsonl`） |
 
 `gt.jsonl` 字段：`key`、`file`、`text`、`text_rin`、`n_chars`、`review`（`consensus` / `human`）、`box_edited`、`xyxy`、`xyxy_yolo`、`crop_wh`、`page_id`、`box`、`rating`、`visual_style`、`orientation`、`sol_role`、`sol_font`、`review_sec`。
 
 仅用于评测，请勿用于训练。
+
+## 版本记录
+
+**v1.1（2026-12-12）。** 一份外部问题清单指出 80 个框的标签与某个 OCR 模型的读法不同；清单里的读法与 Hayai v2.7 Supernova p256 在其中 69 框上完全相同。审核者对照裁图逐框裁定；审核页面同时展示清单里的 OCR 读法和建议修正（65 框有建议），并把建议修正预填为新标签。结果：改正标签 37 个（其中 36 个与建议相同），删除 35 框，标签不变 8 个。保留的 45 框从 v1.1 起计为人工裁定（其中 11 框原属三家一致）。全集从 3,015 框变为 2,980 框（三家一致 2,130，人工裁定 850），来自 1,337 页。所有成绩都用原有模型输出在 v1.1 上重算，没有重跑模型；速度仍是在 v1.0 的 3,015 张裁图上测得的结果。
+
+- 只复核了按一个模型的读法挑出的框，所以这次修正对该模型以及读法与它相近的模型最有利；该模型读法与标签相同的错误标签不会被这份清单发现。
+- `data/changes_v1.1.jsonl` 列出这 80 框及其新旧标签。
+- Hugging Face 和 ModelScope 上的图片与元数据仍是 v1.0（3,015 张裁图）。请用本仓库的 `data/gt.jsonl` 打分；被删除框的裁图不计分。
+- v1.0 的标签与成绩：commit `e6c1d4e`。
 
 ## 纠错
 

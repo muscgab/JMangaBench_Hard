@@ -18,7 +18,7 @@ NAME = {"ours": "By the authors", "hayai": "Hayai family (AR)", "other": "Other"
 SHORT = {"Hayai v2.7 Supernova p256": "Supernova p256", "Hayai v2.5 Nova p256": "Nova p256", "Hayai v2.5 Nova p384": "Nova p384", "Hayai v2.5 Nova p512": "Nova p512"}
 rows = [r for r in json.load(open(D / "interactive_data.json")) if not r["more"] and r["lat"] is not None]  # 11-10: untimed rows not drawn
 for r in rows: r["label"] = SHORT.get(r["name"], r["name"])
-SUB = "JMangaBench_Hard v1.0  ·  3,015 text boxes  ·  RTX 4070, fp16"
+SUB = "JMangaBench_Hard v1.1  ·  2,980 text boxes  ·  RTX 4070, fp16"
 
 def frontier(pts, low_x):
     better = (lambda a, b: a <= b) if low_x else (lambda a, b: a >= b)
@@ -64,7 +64,7 @@ IMG_LAB = {"ns3-98k": (19, 13), "hayai_supernova_p256": (18, 20), "ar_exp": (-17
            "charspot_nano": (22, -14), "preview": (-24, 18), "hayai_nova_p256": (-30, -22), "hayai_nova_p384": (22, 16), "hayai_nova_p512": (26, -12),
            "hayai_v2": (-20, 18), "baberu_v12": (-26, 16), "manga_ocr": (16, 18)}
 draw("lat", "pareto_image.png", "Accuracy vs. per-image latency",
-     "Per-image latency (ms, batch = 1, mean over 3,015 crops, preprocessing included)   ←  faster",
+     "Per-image latency (ms, batch = 1, mean over 3,015 v1.0 crops, preprocessing included)   ←  faster",
      [0, 10, 20, 30, 40, 50, 60, 70, 80, 90], (0, 92), YL, YT, IMG_LAB,
      "Scores from batch = 1 outputs. mangaOCR (55.67) is below the axis range.\nPareto frontier: " + fr("lat", True) + ".")
 THR_LAB = {"ns3-98k": (-20, 16), "hayai_supernova_p256": (18, 9), "ar_exp": (20, 12), "cpt_flex": (-90, 12), "nar_small": (-25, 25), "charspot_small": (-26, -16), "nar_small_distil": (-30, -14),

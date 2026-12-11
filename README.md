@@ -295,7 +295,7 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 | `speed/` | speed scripts |
 | `results/` | raw speed results per model (per-image run and max-throughput search) |
 | `figures/`, `docs/` | chart scripts, static charts and the interactive leaderboard |
-| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | crop images at original resolution: `crops/<key>.png`, with `crops/metadata.jsonl` (still v1.0: 3,015 crops and the v1.0 labels; use `data/gt.jsonl` for v1.1) |
+| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | crop images at original resolution: `crops/<key>.png`, with `crops/metadata.jsonl` (Hugging Face: v1.1, 2,980 crops; ModelScope: still v1.0, with the v1.0 labels; `data/gt.jsonl` here is v1.1) |
 
 `gt.jsonl` fields: `key`, `file`, `text`, `text_rin`, `n_chars`, `review` (`consensus` / `human`), `box_edited`, `xyxy`, `xyxy_yolo`, `crop_wh`, `page_id`, `box`, `rating`, `visual_style`, `orientation`, `sol_role`, `sol_font`, `review_sec`.
 
@@ -307,7 +307,7 @@ For evaluation only. Do not use for training.
 
 - Only boxes flagged from one model's readings were re-checked. The corrections therefore help that model and models that read like it most; a wrong label that this model reads the same way would not have been flagged.
 - `data/changes_v1.1.jsonl` lists the 80 boxes with the old and new labels.
-- The images and metadata on Hugging Face and ModelScope are still v1.0 (3,015 crops). Score against `data/gt.jsonl` from this repository; crops of removed boxes are not scored.
+- Hugging Face holds v1.1 (2,980 crops, v1.1 metadata). ModelScope is not updated and still holds v1.0; if you use it, score against `data/gt.jsonl` from this repository (crops of removed boxes are not scored).
 - v1.0 labels and scores: commit `e6c1d4e`.
 
 ## Corrections

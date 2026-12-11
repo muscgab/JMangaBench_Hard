@@ -295,7 +295,7 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 | `speed/` | 测速脚本 |
 | `results/` | 各模型原始测速结果（逐张延迟和最大吞吐搜索） |
 | `figures/`、`docs/` | 图表脚本、静态图和交互式榜单 |
-| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | 原分辨率裁图：`crops/<key>.png`，附 `crops/metadata.jsonl`（仍是 v1.0：3,015 张裁图和 v1.0 标签；v1.1 请用 `data/gt.jsonl`） |
+| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | 原分辨率裁图：`crops/<key>.png`，附 `crops/metadata.jsonl`（Hugging Face 为 v1.1，2,980 张裁图；ModelScope 仍是 v1.0，附 v1.0 标签；本仓库 `data/gt.jsonl` 为 v1.1） |
 
 `gt.jsonl` 字段：`key`、`file`、`text`、`text_rin`、`n_chars`、`review`（`consensus` / `human`）、`box_edited`、`xyxy`、`xyxy_yolo`、`crop_wh`、`page_id`、`box`、`rating`、`visual_style`、`orientation`、`sol_role`、`sol_font`、`review_sec`。
 
@@ -307,7 +307,7 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 
 - 只复核了按一个模型的读法挑出的框，所以这次修正对该模型以及读法与它相近的模型最有利；该模型读法与标签相同的错误标签不会被这份清单发现。
 - `data/changes_v1.1.jsonl` 列出这 80 框及其新旧标签。
-- Hugging Face 和 ModelScope 上的图片与元数据仍是 v1.0（3,015 张裁图）。请用本仓库的 `data/gt.jsonl` 打分；被删除框的裁图不计分。
+- Hugging Face 已更新为 v1.1（2,980 张裁图和 v1.1 元数据）。ModelScope 未更新，仍是 v1.0；使用 ModelScope 的数据时请用本仓库的 `data/gt.jsonl` 打分（被删除框的裁图不计分）。
 - v1.0 的标签与成绩：commit `e6c1d4e`。
 
 ## 纠错

@@ -1024,6 +1024,70 @@
   }
  },
  {
+  "id": "paddleocr_vl_1_6_manga_lora_v8_preview",
+  "name": "PaddleOCR-VL-1.6 manga LoRA v8_preview",
+  "arch": "AR (VLM)",
+  "group": "other",
+  "more": false,
+  "precision": "fp16",
+  "params_m": 905.6,
+  "score": 94.72,
+  "cer": 6.03,
+  "em": 86.21,
+  "em_nfkc": 70.47,
+  "lat": 256.17,
+  "lat_p50": 222.8,
+  "vram_bs1": 1963,
+  "thr": 20.44,
+  "best_bs": 64,
+  "best_mem": 9434,
+  "agree_bs1": 0.998,
+  "sub": {
+   "all": {
+    "score": 94.72,
+    "cer": 6.03,
+    "em": 86.21,
+    "em_nfkc": 70.47,
+    "n": 2980
+   },
+   "agreed": {
+    "score": 96.89,
+    "cer": 3.79,
+    "em": 91.74,
+    "em_nfkc": 77.65,
+    "n": 2130
+   },
+   "human": {
+    "score": 89.26,
+    "cer": 10.87,
+    "em": 72.35,
+    "em_nfkc": 52.47,
+    "n": 850
+   },
+   "sfx": {
+    "score": 94.92,
+    "cer": 6.1,
+    "em": 87.51,
+    "em_nfkc": 72.94,
+    "n": 1818
+   },
+   "handwritten": {
+    "score": 94.44,
+    "cer": 5.93,
+    "em": 84.99,
+    "em_nfkc": 66.6,
+    "n": 1039
+   },
+   "adjusted": {
+    "score": 87.57,
+    "cer": 13.76,
+    "em": 72.0,
+    "em_nfkc": 56.0,
+    "n": 75
+   }
+  }
+ },
+ {
   "id": "manga_ocr",
   "name": "mangaOCR",
   "arch": "AR",

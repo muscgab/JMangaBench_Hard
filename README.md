@@ -23,17 +23,18 @@ Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scor
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Hayai v2.7 Supernova p256 | AR | 158M | **96.76** | 4.14 | 90.70 | 90.44 | 36.2 | 363 (b32) |
 | 2 | manga-ocr-ar-experimental † ‡ | AR | 131M | **96.55** | 4.22 | 90.10 | 89.83 | 30.1 | 197 (b20) |
-| 3 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | AR (VLM) | 959M | **92.37** | 8.75 | 79.90 | 70.57 | — | — |
-| 4 | manga-ocr-base-CPT-flex † ¶ | AR | 111M | **90.59** | 10.76 | 75.64 | 75.34 | 6.4 | 346 (b24) |
-| 5 | manga-ocr-nar-small † | NAR | 54M | **90.42** | 10.71 | 74.16 | 73.89 | 6.9 | 394 (b10) |
-| 6 | manga-ocr-charspot-small † ◇ | CharDet | 11M | **90.30** | 11.01 | 75.17 | 74.60 | 7.1 | 283 (b256) |
-| 7 | Hayai v2.5 Nova p256 | AR | 157M | **89.15** | 11.36 | 73.05 | 72.58 | 45.4 | 301 (b40) |
-| 8 | Preview † | NAR | 196M | **89.12** | 12.38 | 71.81 | 70.37 | 38.4 | 138 (b16) |
-| 9 | manga-ocr-nar-small-distil † ∥ | NAR | 30M | **87.83** | 13.80 | 69.87 | 69.56 | 6.4 | 393 (b10) |
-| 10 | manga-ocr-charspot-nano † ◇ | CharDet | 1.7M | **85.32** | 17.49 | 65.97 | 65.44 | 4.5 | 341 (b128) |
-| 11 | Hayai v2.1 | AR | 156M | **83.95** | 16.78 | 63.26 | 60.97 | 85.0 | 114 (b128) |
-| 12 | baberuOCR v1.2 | AR | 113M | **82.06** | 20.44 | 63.93 | 61.41 | 76.5 | 136 (b192) |
-| 13 | mangaOCR | AR | 111M | **55.78** | 48.16 | 31.41 | 29.83 | 60.5 | 74 (b64) |
+| 3 | PaddleOCR-VL-1.6 manga LoRA v8_preview § | AR (VLM) | 906M | **94.72** | 6.03 | 86.21 | 70.47 | 256.2 | 20 (b64) |
+| 4 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | AR (VLM) | 959M | **92.37** | 8.75 | 79.90 | 70.57 | — | — |
+| 5 | manga-ocr-base-CPT-flex † ¶ | AR | 111M | **90.59** | 10.76 | 75.64 | 75.34 | 6.4 | 346 (b24) |
+| 6 | manga-ocr-nar-small † | NAR | 54M | **90.42** | 10.71 | 74.16 | 73.89 | 6.9 | 394 (b10) |
+| 7 | manga-ocr-charspot-small † ◇ | CharDet | 11M | **90.30** | 11.01 | 75.17 | 74.60 | 7.1 | 283 (b256) |
+| 8 | Hayai v2.5 Nova p256 | AR | 157M | **89.15** | 11.36 | 73.05 | 72.58 | 45.4 | 301 (b40) |
+| 9 | Preview † | NAR | 196M | **89.12** | 12.38 | 71.81 | 70.37 | 38.4 | 138 (b16) |
+| 10 | manga-ocr-nar-small-distil † ∥ | NAR | 30M | **87.83** | 13.80 | 69.87 | 69.56 | 6.4 | 393 (b10) |
+| 11 | manga-ocr-charspot-nano † ◇ | CharDet | 1.7M | **85.32** | 17.49 | 65.97 | 65.44 | 4.5 | 341 (b128) |
+| 12 | Hayai v2.1 | AR | 156M | **83.95** | 16.78 | 63.26 | 60.97 | 85.0 | 114 (b128) |
+| 13 | baberuOCR v1.2 | AR | 113M | **82.06** | 20.44 | 63.93 | 61.41 | 76.5 | 136 (b192) |
+| 14 | mangaOCR | AR | 111M | **55.78** | 48.16 | 31.41 | 29.83 | 60.5 | 74 (b64) |
 | – | GPT-6.1 Sol * | LLM | — | 97.49 | 2.45 | 93.46 | 93.12 | — | — |
 | – | Claude Opus 5.5 * | LLM | — | 94.19 | 5.77 | 85.50 | 84.90 | — | — |
 | – | GPT-6.1 Terra * | LLM | — | 92.50 | 7.18 | 83.66 | 82.72 | — | — |
@@ -66,6 +67,7 @@ Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scor
 - ◇ Character detection with a learned reading order and no text decoder.
 - △ nar-small-R16: an experimental model by the authors (branch `r16` of [muscgab/manga-ocr-nar-small](https://huggingface.co/muscgab/manga-ocr-nar-small/tree/r16)), listed without a rank.
 - ※ PaddleOCR-VL-1.6 manga LoRA v6: [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6), folder `v6` (commit 57e7c650), a fine-tune of [PaddlePaddle/PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6); its training data include Manga109-s and COO. Accuracy only (added 2026-11-10): run on an Ascend 910B NPU in bf16 with the loading and generation code of its model card (batches of 16, greedy, at most 80 new tokens; no output reaches the limit). Speed was not measured, so the speed columns are empty and the model is not in the charts. Crops are used as given, as for every model (its card suggests a 12% margin).
+- § PaddleOCR-VL-1.6 manga LoRA v8_preview: [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/3ac66a6b855294f2916f23bda5b54b801bcebed7/v8_preview), folder `v8_preview` (commit 3ac66a6b), retrained with the same layout as v6 plus two added tokens (`♡`, `💢`). Added 2026-12-12: timed on another RTX 4070 host (Xeon E5-2683 v4, 8-core quota, PyTorch 2.10, Transformers 5.5.3), fp16, the loading and generation code of its model card (prompt `OCR:`, greedy, at most 80 new tokens; no output reaches the limit). Crops are used as given, as for every model (its card suggests a margin of up to 4 px). In bf16: 94.70 / EM 86.04.
 - \* LLM readers. The agreed reading of all three defines 2,130 of the labels, and their readings were shown during human review, so these rows are listed for reference and are not ranked. On the 850 human-decided boxes: GPT-6.1 Sol 91.21 / EM 77.06, Claude Opus 5.5 79.62 / EM 49.18, GPT-6.1 Terra 73.70 / EM 42.71.
 - PaddleOCR-VL-For-Manga (on the Read leaderboard) was not measured for this version.
 - Accuracy columns use batch-size-1 outputs (PaddleOCR-VL-1.6 manga LoRA v6: batches of 16, see ※). EM NFKC: exact match after Unicode NFKC only, for reference. `bN`: batch size at maximum throughput.
@@ -76,6 +78,7 @@ Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scor
 |---|---|---|---|---|---|
 | Hayai v2.7 Supernova p256 | 95.45 | 78.82 | 91.86 | 89.70 | 73.33 |
 | manga-ocr-ar-experimental | 95.40 | 76.82 | 91.09 | 89.32 | 73.33 |
+| PaddleOCR-VL-1.6 manga LoRA v8_preview | 91.74 | 72.35 | 87.51 | 84.99 | 72.00 |
 | PaddleOCR-VL-1.6 manga LoRA v6 | 87.56 | 60.71 | 81.63 | 77.48 | 53.33 |
 | manga-ocr-base-CPT-flex | 84.13 | 54.35 | 74.09 | 78.83 | 62.67 |
 | manga-ocr-nar-small | 83.10 | 51.76 | 72.28 | 77.86 | 54.67 |
@@ -254,6 +257,7 @@ There is no per-page column: the benchmark keeps only 2.23 boxes per page on ave
 | Hayai v2.1 | [JustANormalTinkerer/hayai-ocr-v2](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2) (main branch = v2.1) | 256 patches; greedy; fp16 |
 | Hayai v2.5 Nova | [JustANormalTinkerer/hayai-ocr-v2.5-nova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.5-nova) | 256 / 384 / 512 patches; otherwise as above |
 | baberuOCR v1.2 | [genshiai-daichi/baberu-ocr](https://huggingface.co/genshiai-daichi/baberu-ocr), tag `v1.2` | fp16; README generation settings, except at most 128 new tokens |
+| PaddleOCR-VL-1.6 manga LoRA v8_preview § | [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/3ac66a6b855294f2916f23bda5b54b801bcebed7/v8_preview), folder `v8_preview`, commit `3ac66a6b` | fp16 (merged in bf16, then cast); the model card's code: PEFT merge of the LoRA, then `lm.safetensors`, then the `♡` / `💢` rows of `vocab.safetensors`; prompt `OCR:`; greedy; at most 80 new tokens; left padding |
 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6), folder `v6`, commit `57e7c650` | bf16 on an Ascend 910B (not timed); the model card's code: PEFT merge of the LoRA, then `lm.safetensors`; prompt `OCR:`; greedy; at most 80 new tokens; batches of 16 sorted by crop area, left padding |
 | mangaOCR | [kha-white/manga-ocr-base](https://huggingface.co/kha-white/manga-ocr-base) | fp16; package defaults otherwise |
 

@@ -1,0 +1,16 @@
+{
+ "model": "paddleocr_vl_1_6_manga_lora_v8_preview",
+ "n": 3015,
+ "batch": 1,
+ "total_sec": 772.4,
+ "lat_ms_mean": 256.17,
+ "lat_ms_p50": 222.8,
+ "lat_ms_p90": 392.31,
+ "lat_ms_p99": 736.8,
+ "lat_ms_max": 1303.7,
+ "imgs_per_sec_bs1": 3.9,
+ "peak_mem_mb_bs1": 1963,
+ "gpu": "NVIDIA GeForce RTX 4070",
+ "torch": "2.10.0+cu128",
+ "attn": null
+}

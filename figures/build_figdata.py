@@ -23,6 +23,7 @@ M = [("ar_exp", "manga-ocr-ar-experimental", "AR", "ours", 130.6, "fp16", False)
      ("hayai_v2", "Hayai v2.1", "AR", "hayai", 156.0, "fp16", False),
      ("baberu_v12", "baberuOCR v1.2", "AR", "other", 113.0, "fp16", False),
      ("paddleocr_vl_1_6_manga_lora_v6", "PaddleOCR-VL-1.6 manga LoRA v6", "AR (VLM)", "other", 959.0, "bf16 (Ascend 910B)", False),  # 11-10: accuracy only, no speed
+     ("paddleocr_vl_1_6_manga_lora_v8_preview", "PaddleOCR-VL-1.6 manga LoRA v8_preview", "AR (VLM)", "other", 905.6, "fp16", False),  # 12-12: RTX 4070
      ("manga_ocr", "mangaOCR", "AR", "other", 111.0, "fp16", False)]
 SUBS = {"all": "all", "agreed": "agreed", "human": "human", "sfx": "style_sfx_lettering", "handwritten": "style_handwritten", "adjusted": "box_adjusted"}
 def subs(pred):

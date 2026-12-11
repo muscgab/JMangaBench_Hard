@@ -15,7 +15,8 @@ plt.rcParams["font.family"] = ["Helvetica Neue", "Arial", "sans-serif"]
 SURF, INK, INK2, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#a3a29c", "#e9e8e3"
 COL = {"ours": "#2a78d6", "hayai": "#eb6834", "other": "#8a8984"}
 NAME = {"ours": "By the authors", "hayai": "Hayai family (AR)", "other": "Other"}
-SHORT = {"Hayai v2.7 Supernova p256": "Supernova p256", "Hayai v2.5 Nova p256": "Nova p256", "Hayai v2.5 Nova p384": "Nova p384", "Hayai v2.5 Nova p512": "Nova p512"}
+SHORT = {"Hayai v2.7 Supernova p256": "Supernova p256", "Hayai v2.5 Nova p256": "Nova p256", "Hayai v2.5 Nova p384": "Nova p384", "Hayai v2.5 Nova p512": "Nova p512",
+         "PaddleOCR-VL-1.6 manga LoRA v8_preview": "PaddleOCR-VL LoRA v8_preview"}
 rows = [r for r in json.load(open(D / "interactive_data.json")) if not r["more"] and r["lat"] is not None]  # 11-10: untimed rows not drawn
 for r in rows: r["label"] = SHORT.get(r["name"], r["name"])
 SUB = "JMangaBench_Hard v1.1  ·  2,980 text boxes  ·  RTX 4070, fp16"
@@ -59,19 +60,22 @@ def draw(xkey, out, title, xlabel, xticks, xlim, ylim, yticks, labels, note, low
 def fr(xk, low_x):
     F = frontier([(r[xk], r["score"]) for r in rows], low_x)
     return ", ".join(next(r["name"] for r in rows if (r[xk], r["score"]) == p) for p in F)
+MOCR = next(r["score"] for r in rows if r["id"] == "manga_ocr")
 YL, YT = (80, 98.3), list(range(80, 99, 2))
 IMG_LAB = {"ns3-98k": (19, 13), "hayai_supernova_p256": (18, 20), "ar_exp": (-17, 12), "cpt_flex": (86, 31), "nar_small": (34, 4), "charspot_small": (30, -16), "nar_small_distil": (26, -4),
            "charspot_nano": (22, -14), "preview": (-24, 18), "hayai_nova_p256": (-30, -22), "hayai_nova_p384": (22, 16), "hayai_nova_p512": (26, -12),
-           "hayai_v2": (-20, 18), "baberu_v12": (-26, 16), "manga_ocr": (16, 18)}
+           "hayai_v2": (-20, 18), "baberu_v12": (-26, 16), "manga_ocr": (16, 18),
+           "paddleocr_vl_1_6_manga_lora_v8_preview": (-14, -16)}
 draw("lat", "pareto_image.png", "Accuracy vs. per-image latency",
      "Per-image latency (ms, batch = 1, mean over 3,015 v1.0 crops, preprocessing included)   ←  faster",
      [0, 10, 20, 30, 40, 50, 60, 70, 80, 90], (0, 92), YL, YT, IMG_LAB,
-     "Scores from batch = 1 outputs. mangaOCR (55.67) is below the axis range.\nPareto frontier: " + fr("lat", True) + ".")
+     f"Scores from batch = 1 outputs. mangaOCR ({MOCR:.2f}) is below the axis range.\nPareto frontier: " + fr("lat", True) + ".")
 THR_LAB = {"ns3-98k": (-20, 16), "hayai_supernova_p256": (18, 9), "ar_exp": (20, 12), "cpt_flex": (-90, 12), "nar_small": (-25, 25), "charspot_small": (-26, -16), "nar_small_distil": (-30, -14),
            "charspot_nano": (20, -14), "preview": (20, 14), "hayai_nova_p256": (22, 14), "hayai_nova_p384": (22, -10), "hayai_nova_p512": (22, -14),
-           "hayai_v2": (22, -12), "baberu_v12": (22, 12), "manga_ocr": (16, 18)}
+           "hayai_v2": (22, -12), "baberu_v12": (22, 12), "manga_ocr": (16, 18),
+           "paddleocr_vl_1_6_manga_lora_v8_preview": (18, 10)}
 draw("thr", "pareto_throughput.png", "Accuracy vs. max throughput",
      "Max throughput (images/s, best batch size per model, 4 preprocessing workers)   faster  →",
      [0, 50, 100, 150, 200, 250, 300, 350, 400], (0, 420), YL, YT, THR_LAB,
-     "Scores from batch = 1 outputs. mangaOCR (55.67) is below the axis range.\nPareto frontier: " + fr("thr", False) + ".", low_x=False)
+     f"Scores from batch = 1 outputs. mangaOCR ({MOCR:.2f}) is below the axis range.\nPareto frontier: " + fr("thr", False) + ".", low_x=False)
 print("ok")

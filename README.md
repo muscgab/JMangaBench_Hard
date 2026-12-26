@@ -8,7 +8,6 @@ JMangaBench_Hard evaluates OCR models on the text that [JMangaBench_Read](https:
 - All pages first posted between 2025-10-01 and 2026-10-01.
 - Labels from three LLM readers with image tools and human review (850 boxes human-decided).
 - A box is kept only if it has one accepted reading; boxes that two or more readings explain equally well are removed.
-- Accuracy and speed measured on one RTX 4070.
 - v1.1 (2026-12-12): 37 labels corrected and 35 boxes removed after a re-check of 80 flagged boxes; all scores recomputed (see [Version history](#version-history)).
 
 > **Note.** Every box here is a hard case. The scores show how models behave at the extreme end, not how well they read manga in everyday use. Most text on a typical page is ordinary dialogue and narration; for that, see [JMangaBench_Read](https://github.com/muscgab/JMangaBench_Read).
@@ -17,36 +16,40 @@ Found an error in a label, a score or the docs? Please [open an issue](https://g
 
 ## Leaderboard
 
-Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scoring)). 2,980 boxes (v1.1), RTX 4070.
+Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scoring)). 2,980 boxes (v1.1); models run in fp16 unless stated in [Models](#models).
 
-| # | Model | Arch | Params | Score ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ | Per-image ms ↓ | Max img/s ↑ |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Hayai v2.7 Supernova p256 | AR | 158M | **96.76** | 4.14 | 90.70 | 90.44 | 36.2 | 363 (b32) |
-| 2 | manga-ocr-ar-experimental † ‡ | AR | 131M | **96.55** | 4.22 | 90.10 | 89.83 | 30.1 | 197 (b20) |
-| 3 | PaddleOCR-VL-1.6 manga LoRA v8_preview § | AR (VLM) | 906M | **94.72** | 6.03 | 86.21 | 70.47 | 256.2 | 20 (b64) |
-| 4 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | AR (VLM) | 959M | **92.37** | 8.75 | 79.90 | 70.57 | — | — |
-| 5 | manga-ocr-base-CPT-flex † ¶ | AR | 111M | **90.59** | 10.76 | 75.64 | 75.34 | 6.4 | 346 (b24) |
-| 6 | manga-ocr-nar-small † | NAR | 54M | **90.42** | 10.71 | 74.16 | 73.89 | 6.9 | 394 (b10) |
-| 7 | manga-ocr-charspot-small † ◇ | CharDet | 11M | **90.30** | 11.01 | 75.17 | 74.60 | 7.1 | 283 (b256) |
-| 8 | Hayai v2.5 Nova p256 | AR | 157M | **89.15** | 11.36 | 73.05 | 72.58 | 45.4 | 301 (b40) |
-| 9 | Preview † | NAR | 196M | **89.12** | 12.38 | 71.81 | 70.37 | 38.4 | 138 (b16) |
-| 10 | manga-ocr-nar-small-distil † ∥ | NAR | 30M | **87.83** | 13.80 | 69.87 | 69.56 | 6.4 | 393 (b10) |
-| 11 | manga-ocr-charspot-nano † ◇ | CharDet | 1.7M | **85.32** | 17.49 | 65.97 | 65.44 | 4.5 | 341 (b128) |
-| 12 | Hayai v2.1 | AR | 156M | **83.95** | 16.78 | 63.26 | 60.97 | 85.0 | 114 (b128) |
-| 13 | baberuOCR v1.2 | AR | 113M | **82.06** | 20.44 | 63.93 | 61.41 | 76.5 | 136 (b192) |
-| 14 | mangaOCR | AR | 111M | **55.78** | 48.16 | 31.41 | 29.83 | 60.5 | 74 (b64) |
-| – | GPT-6.1 Sol * | LLM | — | 97.49 | 2.45 | 93.46 | 93.12 | — | — |
-| – | Claude Opus 5.5 * | LLM | — | 94.19 | 5.77 | 85.50 | 84.90 | — | — |
-| – | GPT-6.1 Terra * | LLM | — | 92.50 | 7.18 | 83.66 | 82.72 | — | — |
+| # | Model | Arch | Params | Score ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ |
+|---|---|---|---|---|---|---|---|
+| 1 | manga-ocr-charspot-v2-base † ◇ ◆ | CharDet | 47.2M | **97.50** | 2.77 | 92.92 | 92.48 |
+| 2 | manga-ocr-charspot-v2-small † ◇ ◆ | CharDet | 10.3M | **96.78** | 3.49 | 90.97 | 90.54 |
+| 3 | Hayai v2.7 Supernova p256 | AR | 158M | **96.76** | 4.14 | 90.70 | 90.44 |
+| 4 | manga-ocr-ar-experimental † ‡ | AR | 131M | **96.55** | 4.22 | 90.10 | 89.83 |
+| 5 | manga-ocr-charspot-v2-tiny † ◇ ◆ | CharDet | 5.3M | **96.52** | 3.90 | 90.03 | 89.56 |
+| 6 | manga-ocr-charspot-v2-nano † ◇ ◆ | CharDet | 1.9M | **95.10** | 5.63 | 86.34 | 85.47 |
+| 7 | PaddleOCR-VL-1.6 manga LoRA v8_preview § | AR (VLM) | 906M | **94.72** | 6.03 | 86.21 | 70.47 |
+| 8 | PaddleOCR-VL-1.6 manga LoRA v6 ※ | AR (VLM) | 959M | **92.37** | 8.75 | 79.90 | 70.57 |
+| 9 | manga-ocr-base-CPT-flex † ¶ | AR | 111M | **90.59** | 10.76 | 75.64 | 75.34 |
+| 10 | manga-ocr-nar-small † | NAR | 54M | **90.42** | 10.71 | 74.16 | 73.89 |
+| 11 | manga-ocr-charspot-small † ◇ | CharDet | 11M | **90.30** | 11.01 | 75.17 | 74.60 |
+| 12 | Hayai v2.5 Nova p256 | AR | 157M | **89.15** | 11.36 | 73.05 | 72.58 |
+| 13 | Preview † | NAR | 196M | **89.12** | 12.38 | 71.81 | 70.37 |
+| 14 | manga-ocr-nar-small-distil † | NAR | 30M | **87.83** | 13.80 | 69.87 | 69.56 |
+| 15 | manga-ocr-charspot-nano † ◇ | CharDet | 1.7M | **85.32** | 17.49 | 65.97 | 65.44 |
+| 16 | Hayai v2.1 | AR | 156M | **83.95** | 16.78 | 63.26 | 60.97 |
+| 17 | baberuOCR v1.2 | AR | 113M | **82.06** | 20.44 | 63.93 | 61.41 |
+| 18 | mangaOCR | AR | 111M | **55.78** | 48.16 | 31.41 | 29.83 |
+| – | GPT-6.1 Sol * | LLM | — | 97.49 | 2.45 | 93.46 | 93.12 |
+| – | Claude Opus 5.5 * | LLM | — | 94.19 | 5.77 | 85.50 | 84.90 |
+| – | GPT-6.1 Terra * | LLM | — | 92.50 | 7.18 | 83.66 | 82.72 |
 
 <details><summary>More models</summary>
 
-| # | Model | Arch | Params | Score ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ | Per-image ms ↓ | Max img/s ↑ |
-|---|---|---|---|---|---|---|---|---|---|
-| – | ns3-98k † | AR | 131M | **97.38** | 3.09 | 92.42 | 92.15 | 9.5 | 300 (b12) |
-| – | nar-small-R16 † △ | NAR | 54M | **94.43** | 6.74 | 84.33 | 84.06 | 6.9 | 349 (b16) |
-| – | Hayai v2.5 Nova p384 | AR | 157M | **88.87** | 11.60 | 73.19 | 72.79 | 46.1 | 233 (b48) |
-| – | Hayai v2.5 Nova p512 | AR | 157M | **88.64** | 11.84 | 72.35 | 71.95 | 48.8 | 143 (b16) |
+| # | Model | Arch | Params | Score ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ |
+|---|---|---|---|---|---|---|---|
+| – | ns3-98k † | AR | 131M | **97.38** | 3.09 | 92.42 | 92.15 |
+| – | nar-small-R16 † △ | NAR | 54M | **94.43** | 6.74 | 84.33 | 84.06 |
+| – | Hayai v2.5 Nova p384 | AR | 157M | **88.87** | 11.60 | 73.19 | 72.79 |
+| – | Hayai v2.5 Nova p512 | AR | 157M | **88.64** | 11.84 | 72.35 | 71.95 |
 
 **EM by subset**
 
@@ -60,24 +63,28 @@ Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scor
 </details>
 
 - † Made by the authors of this benchmark (see [Conflict of interest](#conflict-of-interest)).
-- ns3-98k is an experimental release by the authors, with the checkpoint selected on Hard. It is listed under "More models". It uses one FP16 backend for the latency and throughput tests on RTX 4070.
+- ns3-98k is an experimental release by the authors, with the checkpoint selected on Hard. It is listed under "More models". It runs in FP16.
 - ‡ manga-ocr-ar-experimental: an experimental release by the authors (ViT-B encoder, 2-layer autoregressive decoder). fp16 and fp32 outputs agree on 3,014 of 3,015 boxes.
 - ¶ manga-ocr-base-CPT-flex: mangaOCR after continued pre-training by the authors; see the Read leaderboard notes.
-- ∥ manga-ocr-nar-small-distil: at its max-throughput batch size its outputs match batch-size-1 outputs on 96.7% of the 512 timed crops; for every other model the match is 99.8–100%.
 - ◇ Character detection with a learned reading order and no text decoder.
+- ◆ manga-ocr-charspot-v2 (base, small, tiny, nano; added 2026-12-26): the second series of the character-detection models ([package 2.2.0](https://github.com/muscgab/manga-ocr-charspot); weights: [base](https://huggingface.co/muscgab/manga-ocr-charspot-v2-base), [small](https://huggingface.co/muscgab/manga-ocr-charspot-v2-small), [tiny](https://huggingface.co/muscgab/manga-ocr-charspot-v2-tiny), [nano](https://huggingface.co/muscgab/manga-ocr-charspot-v2-nano)). Outputs come from each model's released `model.onnx` (fp32), one crop at a time, with the package's ONNX Runtime backend on a CPU. Read v1.2 (3,142 boxes) and a fixed subset of 500 boxes of this benchmark were used to stop training and pick the released checkpoints, so scores on those 500 boxes are slightly optimistic.
 - △ nar-small-R16: an experimental model by the authors (branch `r16` of [muscgab/manga-ocr-nar-small](https://huggingface.co/muscgab/manga-ocr-nar-small/tree/r16)), listed without a rank.
-- ※ PaddleOCR-VL-1.6 manga LoRA v6: [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6), folder `v6` (commit 57e7c650), a fine-tune of [PaddlePaddle/PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6); its training data include Manga109-s and COO. Accuracy only (added 2026-11-10): run on an Ascend 910B NPU in bf16 with the loading and generation code of its model card (batches of 16, greedy, at most 80 new tokens; no output reaches the limit). Speed was not measured, so the speed columns are empty and the model is not in the charts. Crops are used as given, as for every model (its card suggests a 12% margin).
-- § PaddleOCR-VL-1.6 manga LoRA v8_preview: [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/3ac66a6b855294f2916f23bda5b54b801bcebed7/v8_preview), folder `v8_preview` (commit 3ac66a6b), retrained with the same layout as v6 plus two added tokens (`♡`, `💢`). Added 2026-12-12: timed on another RTX 4070 host (Xeon E5-2683 v4, 8-core quota, PyTorch 2.10, Transformers 5.5.3), fp16, the loading and generation code of its model card (prompt `OCR:`, greedy, at most 80 new tokens; no output reaches the limit). Crops are used as given, as for every model (its card suggests a margin of up to 4 px). In bf16: 94.70 / EM 86.04.
+- ※ PaddleOCR-VL-1.6 manga LoRA v6: [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6), folder `v6` (commit 57e7c650), a fine-tune of [PaddlePaddle/PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6); its training data include Manga109-s and COO. Added 2026-11-10: run on an Ascend 910B NPU in bf16 with the loading and generation code of its model card (batches of 16, greedy, at most 80 new tokens; no output reaches the limit). Crops are used as given, as for every model (its card suggests a 12% margin).
+- § PaddleOCR-VL-1.6 manga LoRA v8_preview: [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/3ac66a6b855294f2916f23bda5b54b801bcebed7/v8_preview), folder `v8_preview` (commit 3ac66a6b), retrained with the same layout as v6 plus two added tokens (`♡`, `💢`). Added 2026-12-12: run in fp16 on an RTX 4070 with PyTorch 2.10 and Transformers 5.5.3, using the loading and generation code of its model card (prompt `OCR:`, greedy, at most 80 new tokens; no output reaches the limit). Crops are used as given, as for every model (its card suggests a margin of up to 4 px). In bf16: 94.70 / EM 86.04.
 - \* LLM readers. The agreed reading of all three defines 2,130 of the labels, and their readings were shown during human review, so these rows are listed for reference and are not ranked. On the 850 human-decided boxes: GPT-6.1 Sol 91.21 / EM 77.06, Claude Opus 5.5 79.62 / EM 49.18, GPT-6.1 Terra 73.70 / EM 42.71.
 - PaddleOCR-VL-For-Manga (on the Read leaderboard) was not measured for this version.
-- Accuracy columns use batch-size-1 outputs (PaddleOCR-VL-1.6 manga LoRA v6: batches of 16, see ※). EM NFKC: exact match after Unicode NFKC only, for reference. `bN`: batch size at maximum throughput.
+- Accuracy columns use batch-size-1 outputs (PaddleOCR-VL-1.6 manga LoRA v6: batches of 16, see ※). EM NFKC: exact match after Unicode NFKC only, for reference.
 
 ### EM by subset
 
 | Model | agreed (2,130) | human (850) | sfx lettering (1,818) | handwritten (1,039) | box adjusted (75) |
 |---|---|---|---|---|---|
+| manga-ocr-charspot-v2-base | 95.59 | 86.24 | 94.17 | 91.72 | 84.00 |
+| manga-ocr-charspot-v2-small | 94.27 | 82.71 | 92.68 | 89.03 | 78.67 |
 | Hayai v2.7 Supernova p256 | 95.45 | 78.82 | 91.86 | 89.70 | 73.33 |
 | manga-ocr-ar-experimental | 95.40 | 76.82 | 91.09 | 89.32 | 73.33 |
+| manga-ocr-charspot-v2-tiny | 93.71 | 80.82 | 92.02 | 87.97 | 78.67 |
+| manga-ocr-charspot-v2-nano | 90.47 | 76.00 | 89.44 | 82.58 | 74.67 |
 | PaddleOCR-VL-1.6 manga LoRA v8_preview | 91.74 | 72.35 | 87.51 | 84.99 | 72.00 |
 | PaddleOCR-VL-1.6 manga LoRA v6 | 87.56 | 60.71 | 81.63 | 77.48 | 53.33 |
 | manga-ocr-base-CPT-flex | 84.13 | 54.35 | 74.09 | 78.83 | 62.67 |
@@ -91,13 +98,15 @@ Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scor
 | baberuOCR v1.2 | 73.62 | 39.65 | 62.54 | 65.83 | 46.67 |
 | mangaOCR | 38.83 | 12.82 | 23.21 | 43.50 | 18.67 |
 
-### Accuracy vs. speed
+### Accuracy
 
-Click a chart to open the interactive version (subsets: all / agreed / human-decided / sfx lettering / handwritten / box adjusted). Use "More models" to show experimental models and additional configurations.
+Click the chart to open the interactive version (subsets: all / agreed / human-decided / sfx lettering / handwritten / box adjusted). Use "More models" to show experimental models and additional configurations.
 
-[![Score vs. per-image latency](figures/pareto_image.png)](https://muscgab.github.io/JMangaBench_Hard/)
+[![Score vs. parameter count](figures/accuracy_params.png)](https://muscgab.github.io/JMangaBench_Hard/)
 
-[![Score vs. max throughput](figures/pareto_throughput.png)](https://muscgab.github.io/JMangaBench_Hard/)
+### Why speed was removed
+
+The speeds listed here mostly measured how much acceleration work had gone into each implementation, not the model itself: with the same weights on the same RTX 2080 Ti, the authors' first-series charspot base model (not listed here) takes 15.2 ms per crop with ONNX Runtime (fp32) and 3.7 ms with GPU kernels written for it (fp16; both figures are from its documentation and were timed on different crop sets). Most users run a model inside their own program and runtime, so these numbers do not predict the speed they will get. The benchmark and several of the listed models have the same authors, and those models had acceleration written for them, so the comparison was unfair to the others. Speed results and speed charts were removed on 2026-12-26; the last version with them is [commit 8625576](https://github.com/muscgab/JMangaBench_Hard/tree/8625576b42398835af01e2a7d2362b14efc16052).
 
 ## Data
 
@@ -211,10 +220,11 @@ Labels are short: median 3 characters, 560 boxes with 5 or more, longest 32.
 
 ### Development use
 
-- No image from the page pool or the benchmark was used to train the authors' models. Whether the same pages also appear in other public manga collections used for training has not been checked.
+- No image from the page pool or the benchmark was used to train the authors' models. Whether the same pages also appear in other public manga collections used for training has not been checked. The private manga corpora used for charspot v2 were not de-duplicated page by page against this benchmark either, so a small overlap cannot be excluded for it.
 - 19 boxes were in the authors' "Sol handwriting" development set (see the Read README), and 498 pages share other boxes with it.
 - Aggregate statistics of the page pool informed the design of the authors' synthetic training data (see the Read README).
 - During construction, the authors ran their models and others on a 2,693-box snapshot (2026-11-01) to check the labels. No model was trained, selected or tuned on it.
+- charspot v2 (◆): a fixed subset of 500 boxes of this benchmark and the 3,142 boxes of Read v1.2 were used to decide when to stop training and which checkpoint to release.
 
 ## Scoring
 
@@ -229,17 +239,6 @@ $$s_i = 1 - \frac{\mathrm{ED}(p_i, g_i)}{\max(|p_i|, |g_i|)}, \qquad \text{Score
 - CER: total edit distance / total label characters.
 - EM: fraction of boxes with an exact match.
 
-## Speed
-
-One RTX 4070 (12 GB), all models in fp16 unless stated in [Models](#models), as in Read. The host gives the run 11 cores of a Xeon E5-2650 v4, with library threads capped at 8. Images are pre-decoded in memory. Timings include the model's preprocessing and decoding and are GPU-synchronized.
-
-| Measure | Method |
-|---|---|
-| Per-image latency | batch size 1, single process; mean over all 3,015 crops of v1.0 after 20 warm-up crops (not rerun for v1.1) |
-| Max throughput | 512 crops; preprocessing in 4 worker processes in parallel with the GPU (main process: 3 threads); batch size searched up to the memory limit; median of 3 runs at the best batch size |
-
-There is no per-page column: the benchmark keeps only 2.23 boxes per page on average, so a page batch here does not reflect a real page. Speeds are not comparable with the Read leaderboard, which was timed on an RTX 2080 Ti.
-
 ## Models
 
 | Model | Weights | Settings |
@@ -252,22 +251,26 @@ There is no per-page column: the benchmark keeps only 2.23 boxes per page on ave
 | manga-ocr-nar-small-distil † | [muscgab/manga-ocr-nar-small-distil](https://huggingface.co/muscgab/manga-ocr-nar-small-distil) | fp16 with simulated int8; the CUDA backend released with the model |
 | manga-ocr-charspot-small † | [muscgab/manga-ocr-charspot-small](https://huggingface.co/muscgab/manga-ocr-charspot-small) | fp32; the CUDA backend released with the model |
 | manga-ocr-charspot-nano † | [muscgab/manga-ocr-charspot-nano](https://huggingface.co/muscgab/manga-ocr-charspot-nano) | dense network fp16; the CUDA backend released with the model |
+| manga-ocr-charspot-v2-base † ◆ | [muscgab/manga-ocr-charspot-v2-base](https://huggingface.co/muscgab/manga-ocr-charspot-v2-base) | fp32; `model.onnx` of package 2.2.0, ONNX Runtime on a CPU; one crop at a time |
+| manga-ocr-charspot-v2-small † ◆ | [muscgab/manga-ocr-charspot-v2-small](https://huggingface.co/muscgab/manga-ocr-charspot-v2-small) | fp32; `model.onnx` of package 2.2.0, ONNX Runtime on a CPU; one crop at a time |
+| manga-ocr-charspot-v2-tiny † ◆ | [muscgab/manga-ocr-charspot-v2-tiny](https://huggingface.co/muscgab/manga-ocr-charspot-v2-tiny) | fp32; `model.onnx` of package 2.2.0, ONNX Runtime on a CPU; one crop at a time |
+| manga-ocr-charspot-v2-nano † ◆ | [muscgab/manga-ocr-charspot-v2-nano](https://huggingface.co/muscgab/manga-ocr-charspot-v2-nano) | fp32; `model.onnx` of package 2.2.0, ONNX Runtime on a CPU; one crop at a time |
 | nar-small-R16 † | [muscgab/manga-ocr-nar-small, branch `r16`](https://huggingface.co/muscgab/manga-ocr-nar-small/tree/r16) | fp16; the CUDA backend on that branch |
 | Preview † | [muscgab/manga-ocr-nar-preview](https://huggingface.co/muscgab/manga-ocr-nar-preview) | fp16 |
 | Hayai v2.1 | [JustANormalTinkerer/hayai-ocr-v2](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2) (main branch = v2.1) | 256 patches; greedy; fp16 |
 | Hayai v2.5 Nova | [JustANormalTinkerer/hayai-ocr-v2.5-nova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.5-nova) | 256 / 384 / 512 patches; otherwise as above |
 | baberuOCR v1.2 | [genshiai-daichi/baberu-ocr](https://huggingface.co/genshiai-daichi/baberu-ocr), tag `v1.2` | fp16; README generation settings, except at most 128 new tokens |
 | PaddleOCR-VL-1.6 manga LoRA v8_preview § | [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/3ac66a6b855294f2916f23bda5b54b801bcebed7/v8_preview), folder `v8_preview`, commit `3ac66a6b` | fp16 (merged in bf16, then cast); the model card's code: PEFT merge of the LoRA, then `lm.safetensors`, then the `♡` / `💢` rows of `vocab.safetensors`; prompt `OCR:`; greedy; at most 80 new tokens; left padding |
-| PaddleOCR-VL-1.6 manga LoRA v6 ※ | [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6), folder `v6`, commit `57e7c650` | bf16 on an Ascend 910B (not timed); the model card's code: PEFT merge of the LoRA, then `lm.safetensors`; prompt `OCR:`; greedy; at most 80 new tokens; batches of 16 sorted by crop area, left padding |
+| PaddleOCR-VL-1.6 manga LoRA v6 ※ | [sorryhyun/paddleocr-vl-1.6-manga-lora](https://huggingface.co/sorryhyun/paddleocr-vl-1.6-manga-lora/tree/57e7c65024d753022299340b3b9b6aafc158a79b/v6), folder `v6`, commit `57e7c650` | bf16 on an Ascend 910B; the model card's code: PEFT merge of the LoRA, then `lm.safetensors`; prompt `OCR:`; greedy; at most 80 new tokens; batches of 16 sorted by crop area, left padding |
 | mangaOCR | [kha-white/manga-ocr-base](https://huggingface.co/kha-white/manga-ocr-base) | fp16; package defaults otherwise |
 
 ## Conflict of interest
 
-manga-ocr-ar-experimental, manga-ocr-nar-small, nar-small-R16, manga-ocr-nar-small-distil, manga-ocr-charspot-small, manga-ocr-charspot-nano, manga-ocr-base-CPT-flex and Preview are made by the authors of this benchmark.
+manga-ocr-ar-experimental, manga-ocr-nar-small, nar-small-R16, manga-ocr-nar-small-distil, manga-ocr-charspot-small, manga-ocr-charspot-nano, manga-ocr-charspot-v2-base, -small, -tiny and -nano, manga-ocr-base-CPT-flex and Preview are made by the authors of this benchmark.
 
 - Labels come from three third-party LLMs and human review. The v1.0 review interface showed LLM readings only, no OCR model outputs. The v1.1 re-check showed one OCR model's reading and suggested corrections from the flag list (see [Version history](#version-history)).
 - Box selection and the v1.0 labels do not use any OCR model output. The 80 boxes re-checked for v1.1 were chosen by where one OCR model's reading differed from the label.
-- All model predictions, the scoring script and the speed scripts are released.
+- All model predictions and the scoring script are released.
 
 ## Limitations
 
@@ -278,7 +281,7 @@ manga-ocr-ar-experimental, manga-ocr-nar-small, nar-small-R16, manga-ocr-nar-sma
 - The candidates come from GPT-6.1 Sol's screening; boxes it judged unreadable or damaged are not included.
 - All boxes were cropped by one detector (AnimeText YOLO12x), except 75 boxes redrawn by hand.
 - Labels are short (median 3 characters), so EM moves in large steps per box and a few characters decide a score.
-- One source type (recent fan and original works), one GPU type.
+- One source type (recent fan and original works).
 
 ## Usage
 
@@ -294,10 +297,10 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 | `data/gt.jsonl` | labels and metadata, 2,980 boxes (v1.1) |
 | `data/changes_v1.1.jsonl` | the 80 boxes re-checked for v1.1: action (`relabel` / `remove` / `keep`), old and new label |
 | `data/llm_readings.jsonl` | three LLM readings per box |
-| `data/predictions/` | outputs of all listed models (batch size 1; PaddleOCR-VL-1.6 manga LoRA v6: batches of 16) |
+| `data/predictions/` | outputs of all listed models (batch size 1; PaddleOCR-VL-1.6 manga LoRA v6: batches of 16). `lat_ms` fields are left from the archived speed tests |
 | `eval/` | scoring script and RIN normalization code |
-| `speed/` | speed scripts |
-| `results/` | raw speed results per model (per-image run and max-throughput search) |
+| `speed/` | speed-test scripts (archive, no longer updated) |
+| `results/` | raw speed results per model (archive, no longer updated) |
 | `figures/`, `docs/` | chart scripts, static charts and the interactive leaderboard |
 | [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | crop images at original resolution: `crops/<key>.png`, with `crops/metadata.jsonl` (Hugging Face: v1.1, 2,980 crops; ModelScope: still v1.0, with the v1.0 labels; `data/gt.jsonl` here is v1.1) |
 
@@ -306,6 +309,8 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 For evaluation only. Do not use for training.
 
 ## Version history
+
+**2026-12-26 (v1.1, models).** manga-ocr-charspot-v2-base, -small, -tiny and -nano added (accuracy only; `model.onnx`, fp32, on a CPU). Speed columns, the speed section and the speed charts removed from the README and web page (reason above); the chart now plots the score against parameter count. `speed/` and `results/` are kept as an archive. No box, label or scoring change.
 
 **v1.1 (2026-12-12).** An outside list flagged 80 boxes whose label differed from an OCR model's reading; the readings in the list are identical to those of Hayai v2.7 Supernova p256 on 69 of the 80 boxes. The reviewer decided each of the 80 boxes from the crop; the review page also showed the list's OCR reading and its suggested correction (65 boxes had one), pre-filled as the new label. Result: 37 labels corrected (36 equal the suggestion), 35 boxes removed and 8 labels kept. The 45 kept boxes count as human-decided from v1.1 on (11 of them were agreed boxes). The set goes from 3,015 to 2,980 boxes (agreed 2,130, human 850) on 1,337 pages. Every score was recomputed on v1.1 from the same model outputs; no model was rerun, and the speed results are those measured on the 3,015 v1.0 crops.
 
@@ -316,7 +321,7 @@ For evaluation only. Do not use for training.
 
 ## Corrections
 
-If you find any error (a wrong label, a box that should not be in the set, a scoring or speed problem), please [open an issue](https://github.com/muscgab/JMangaBench_Hard/issues). Fixes go into the next version.
+If you find any error (a wrong label, a box that should not be in the set, a scoring problem), please [open an issue](https://github.com/muscgab/JMangaBench_Hard/issues). Fixes go into the next version.
 
 ## License
 

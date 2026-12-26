@@ -11,13 +11,6 @@
   "cer": 4.22,
   "em": 90.1,
   "em_nfkc": 89.83,
-  "lat": 30.06,
-  "lat_p50": 28.45,
-  "vram_bs1": 791,
-  "thr": 197.26,
-  "best_bs": 20,
-  "best_mem": 2310,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 96.55,
@@ -75,13 +68,6 @@
   "cer": 3.09,
   "em": 92.42,
   "em_nfkc": 92.15,
-  "lat": 9.47,
-  "lat_p50": 9.05,
-  "vram_bs1": 288,
-  "thr": 300.33,
-  "best_bs": 12,
-  "best_mem": 3664,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 97.38,
@@ -139,13 +125,6 @@
   "cer": 4.14,
   "em": 90.7,
   "em_nfkc": 90.44,
-  "lat": 36.22,
-  "lat_p50": 35.97,
-  "vram_bs1": 1003,
-  "thr": 363.04,
-  "best_bs": 32,
-  "best_mem": 2058,
-  "agree_bs1": 0.998,
   "sub": {
    "all": {
     "score": 96.76,
@@ -203,13 +182,6 @@
   "cer": 6.74,
   "em": 84.33,
   "em_nfkc": 84.06,
-  "lat": 6.93,
-  "lat_p50": 6.81,
-  "vram_bs1": 818,
-  "thr": 348.62,
-  "best_bs": 16,
-  "best_mem": 2386,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 94.43,
@@ -267,13 +239,6 @@
   "cer": 10.76,
   "em": 75.64,
   "em_nfkc": 75.34,
-  "lat": 6.42,
-  "lat_p50": 5.82,
-  "vram_bs1": 1688,
-  "thr": 346.05,
-  "best_bs": 24,
-  "best_mem": 2420,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 90.59,
@@ -331,13 +296,6 @@
   "cer": 10.71,
   "em": 74.16,
   "em_nfkc": 73.89,
-  "lat": 6.87,
-  "lat_p50": 6.79,
-  "vram_bs1": 818,
-  "thr": 394.18,
-  "best_bs": 10,
-  "best_mem": 2054,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 90.42,
@@ -395,13 +353,6 @@
   "cer": 11.01,
   "em": 75.17,
   "em_nfkc": 74.6,
-  "lat": 7.11,
-  "lat_p50": 5.98,
-  "vram_bs1": 729,
-  "thr": 282.64,
-  "best_bs": 256,
-  "best_mem": 10888,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 90.3,
@@ -459,13 +410,6 @@
   "cer": 13.8,
   "em": 69.87,
   "em_nfkc": 69.56,
-  "lat": 6.37,
-  "lat_p50": 6.26,
-  "vram_bs1": 757,
-  "thr": 393.49,
-  "best_bs": 10,
-  "best_mem": 2098,
-  "agree_bs1": 0.9668,
   "sub": {
    "all": {
     "score": 87.83,
@@ -523,13 +467,6 @@
   "cer": 17.49,
   "em": 65.97,
   "em_nfkc": 65.44,
-  "lat": 4.49,
-  "lat_p50": 4.06,
-  "vram_bs1": 402,
-  "thr": 341.4,
-  "best_bs": 128,
-  "best_mem": 1860,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 85.32,
@@ -587,13 +524,6 @@
   "cer": 12.38,
   "em": 71.81,
   "em_nfkc": 70.37,
-  "lat": 38.42,
-  "lat_p50": 35.1,
-  "vram_bs1": 421,
-  "thr": 137.82,
-  "best_bs": 16,
-  "best_mem": 4652,
-  "agree_bs1": 0.998,
   "sub": {
    "all": {
     "score": 89.12,
@@ -651,13 +581,6 @@
   "cer": 11.36,
   "em": 73.05,
   "em_nfkc": 72.58,
-  "lat": 45.42,
-  "lat_p50": 44.58,
-  "vram_bs1": 497,
-  "thr": 300.82,
-  "best_bs": 40,
-  "best_mem": 1204,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 89.15,
@@ -715,13 +638,6 @@
   "cer": 11.6,
   "em": 73.19,
   "em_nfkc": 72.79,
-  "lat": 46.07,
-  "lat_p50": 45.59,
-  "vram_bs1": 518,
-  "thr": 233.19,
-  "best_bs": 48,
-  "best_mem": 1510,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 88.87,
@@ -779,13 +695,6 @@
   "cer": 11.84,
   "em": 72.35,
   "em_nfkc": 71.95,
-  "lat": 48.77,
-  "lat_p50": 47.22,
-  "vram_bs1": 542,
-  "thr": 143.24,
-  "best_bs": 16,
-  "best_mem": 3970,
-  "agree_bs1": 0.998,
   "sub": {
    "all": {
     "score": 88.64,
@@ -843,13 +752,6 @@
   "cer": 16.78,
   "em": 63.26,
   "em_nfkc": 60.97,
-  "lat": 84.96,
-  "lat_p50": 71.29,
-  "vram_bs1": 324,
-  "thr": 113.93,
-  "best_bs": 128,
-  "best_mem": 5108,
-  "agree_bs1": 1.0,
   "sub": {
    "all": {
     "score": 83.95,
@@ -907,13 +809,6 @@
   "cer": 20.44,
   "em": 63.93,
   "em_nfkc": 61.41,
-  "lat": 76.5,
-  "lat_p50": 66.14,
-  "vram_bs1": 254,
-  "thr": 136.08,
-  "best_bs": 192,
-  "best_mem": 7144,
-  "agree_bs1": 0.998,
   "sub": {
    "all": {
     "score": 82.06,
@@ -971,13 +866,6 @@
   "cer": 8.75,
   "em": 79.9,
   "em_nfkc": 70.57,
-  "lat": null,
-  "lat_p50": null,
-  "vram_bs1": null,
-  "thr": null,
-  "best_bs": null,
-  "best_mem": null,
-  "agree_bs1": null,
   "sub": {
    "all": {
     "score": 92.37,
@@ -1035,13 +923,6 @@
   "cer": 6.03,
   "em": 86.21,
   "em_nfkc": 70.47,
-  "lat": 256.17,
-  "lat_p50": 222.8,
-  "vram_bs1": 1963,
-  "thr": 20.44,
-  "best_bs": 64,
-  "best_mem": 9434,
-  "agree_bs1": 0.998,
   "sub": {
    "all": {
     "score": 94.72,
@@ -1088,6 +969,234 @@
   }
  },
  {
+  "id": "charspot_v2_base",
+  "name": "manga-ocr-charspot-v2-base",
+  "arch": "CharDet",
+  "group": "ours",
+  "more": false,
+  "precision": "fp32 (ONNX)",
+  "params_m": 47.196177,
+  "score": 97.5,
+  "cer": 2.77,
+  "em": 92.92,
+  "em_nfkc": 92.48,
+  "sub": {
+   "all": {
+    "score": 97.5,
+    "cer": 2.77,
+    "em": 92.92,
+    "em_nfkc": 92.48,
+    "n": 2980
+   },
+   "agreed": {
+    "score": 98.45,
+    "cer": 1.89,
+    "em": 95.59,
+    "em_nfkc": 95.16,
+    "n": 2130
+   },
+   "human": {
+    "score": 95.12,
+    "cer": 4.69,
+    "em": 86.24,
+    "em_nfkc": 85.76,
+    "n": 850
+   },
+   "sfx": {
+    "score": 97.86,
+    "cer": 2.54,
+    "em": 94.17,
+    "em_nfkc": 93.95,
+    "n": 1818
+   },
+   "handwritten": {
+    "score": 97.18,
+    "cer": 2.85,
+    "em": 91.72,
+    "em_nfkc": 90.86,
+    "n": 1039
+   },
+   "adjusted": {
+    "score": 93.92,
+    "cer": 6.12,
+    "em": 84.0,
+    "em_nfkc": 84.0,
+    "n": 75
+   }
+  }
+ },
+ {
+  "id": "charspot_v2_small",
+  "name": "manga-ocr-charspot-v2-small",
+  "arch": "CharDet",
+  "group": "ours",
+  "more": false,
+  "precision": "fp32 (ONNX)",
+  "params_m": 10.309173,
+  "score": 96.78,
+  "cer": 3.49,
+  "em": 90.97,
+  "em_nfkc": 90.54,
+  "sub": {
+   "all": {
+    "score": 96.78,
+    "cer": 3.49,
+    "em": 90.97,
+    "em_nfkc": 90.54,
+    "n": 2980
+   },
+   "agreed": {
+    "score": 97.99,
+    "cer": 2.43,
+    "em": 94.27,
+    "em_nfkc": 93.8,
+    "n": 2130
+   },
+   "human": {
+    "score": 93.76,
+    "cer": 5.78,
+    "em": 82.71,
+    "em_nfkc": 82.35,
+    "n": 850
+   },
+   "sfx": {
+    "score": 97.26,
+    "cer": 3.14,
+    "em": 92.68,
+    "em_nfkc": 92.35,
+    "n": 1818
+   },
+   "handwritten": {
+    "score": 96.25,
+    "cer": 3.7,
+    "em": 89.03,
+    "em_nfkc": 88.35,
+    "n": 1039
+   },
+   "adjusted": {
+    "score": 91.95,
+    "cer": 7.65,
+    "em": 78.67,
+    "em_nfkc": 77.33,
+    "n": 75
+   }
+  }
+ },
+ {
+  "id": "charspot_v2_tiny",
+  "name": "manga-ocr-charspot-v2-tiny",
+  "arch": "CharDet",
+  "group": "ours",
+  "more": false,
+  "precision": "fp32 (ONNX)",
+  "params_m": 5.295055,
+  "score": 96.52,
+  "cer": 3.9,
+  "em": 90.03,
+  "em_nfkc": 89.56,
+  "sub": {
+   "all": {
+    "score": 96.52,
+    "cer": 3.9,
+    "em": 90.03,
+    "em_nfkc": 89.56,
+    "n": 2980
+   },
+   "agreed": {
+    "score": 97.88,
+    "cer": 2.59,
+    "em": 93.71,
+    "em_nfkc": 93.24,
+    "n": 2130
+   },
+   "human": {
+    "score": 93.1,
+    "cer": 6.73,
+    "em": 80.82,
+    "em_nfkc": 80.35,
+    "n": 850
+   },
+   "sfx": {
+    "score": 96.99,
+    "cer": 3.54,
+    "em": 92.02,
+    "em_nfkc": 91.75,
+    "n": 1818
+   },
+   "handwritten": {
+    "score": 96.1,
+    "cer": 3.97,
+    "em": 87.97,
+    "em_nfkc": 87.2,
+    "n": 1039
+   },
+   "adjusted": {
+    "score": 91.36,
+    "cer": 8.56,
+    "em": 78.67,
+    "em_nfkc": 78.67,
+    "n": 75
+   }
+  }
+ },
+ {
+  "id": "charspot_v2_nano",
+  "name": "manga-ocr-charspot-v2-nano",
+  "arch": "CharDet",
+  "group": "ours",
+  "more": false,
+  "precision": "fp32 (ONNX)",
+  "params_m": 1.910141,
+  "score": 95.1,
+  "cer": 5.63,
+  "em": 86.34,
+  "em_nfkc": 85.47,
+  "sub": {
+   "all": {
+    "score": 95.1,
+    "cer": 5.63,
+    "em": 86.34,
+    "em_nfkc": 85.47,
+    "n": 2980
+   },
+   "agreed": {
+    "score": 96.73,
+    "cer": 3.97,
+    "em": 90.47,
+    "em_nfkc": 89.77,
+    "n": 2130
+   },
+   "human": {
+    "score": 91.01,
+    "cer": 9.24,
+    "em": 76.0,
+    "em_nfkc": 74.71,
+    "n": 850
+   },
+   "sfx": {
+    "score": 95.94,
+    "cer": 4.76,
+    "em": 89.44,
+    "em_nfkc": 88.67,
+    "n": 1818
+   },
+   "handwritten": {
+    "score": 94.1,
+    "cer": 6.28,
+    "em": 82.58,
+    "em_nfkc": 81.62,
+    "n": 1039
+   },
+   "adjusted": {
+    "score": 89.59,
+    "cer": 12.54,
+    "em": 74.67,
+    "em_nfkc": 73.33,
+    "n": 75
+   }
+  }
+ },
+ {
   "id": "manga_ocr",
   "name": "mangaOCR",
   "arch": "AR",
@@ -1099,13 +1208,6 @@
   "cer": 48.16,
   "em": 31.41,
   "em_nfkc": 29.83,
-  "lat": 60.52,
-  "lat_p50": 55.91,
-  "vram_bs1": 247,
-  "thr": 73.93,
-  "best_bs": 64,
-  "best_mem": 2604,
-  "agree_bs1": 0.998,
   "sub": {
    "all": {
     "score": 55.78,

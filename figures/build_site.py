@@ -64,7 +64,7 @@ table.data tr.llm td{color:var(--ink2)}table.data tr.more td:first-child::after{
 [data-lang="en"] .zh,[data-lang="zh"] .en{display:none}
 </style></head><body data-lang="en"><div class="wrap">
 <div class="top"><div><h1 id="title"></h1>
-<p class="sub"><span class="en">JMangaBench_Hard v1.1 · 2,980 text boxes (sound effects, stylised lettering, handwriting) from 1,337 pages · hover a dot for details · </span><span class="zh">JMangaBench_Hard v1.1 · 1,337 页的 2,980 个文字框（拟声词、风格化字体、手写）· 悬停查看详情 · </span><a href="https://github.com/muscgab/JMangaBench_Hard">GitHub</a></p></div>
+<p class="sub"><span class="en">JMangaBench_Hard v1.2 · 2,939 text boxes (sound effects, stylised lettering, handwriting) from 1,327 pages · hover a dot for details · </span><span class="zh">JMangaBench_Hard v1.2 · 1,327 页的 2,939 个文字框（拟声词、风格化字体、手写）· 悬停查看详情 · </span><a href="https://github.com/muscgab/JMangaBench_Hard">GitHub</a></p></div>
 <span class="seg" id="lseg"><button data-l="en" aria-pressed="true">English</button><button data-l="zh" aria-pressed="false">中文</button></span></div>
 <div class="controls">
  <div><span class="lab">Y</span><span class="seg" id="yseg"></span></div>
@@ -85,28 +85,28 @@ const T = {
      yl:{score:"Score (mean 1 − NED, all boxes)",cer:"CER (%) — lower is better, axis reversed",em:"Exact match (%)",em_nfkc:"Exact match after NFKC only (%)"},
      yt:{score:"Accuracy",cer:"CER",em:"Exact match",em_nfkc:"Exact match (NFKC)"},
      s:{all:"All",agreed:"Agreed",human:"Human-decided",sfx:"SFX lettering",handwritten:"Handwritten",adjusted:"Box adjusted"},
-     sn:{all:"all boxes, 2,980",agreed:"agreed by three LLMs, 2,130 boxes",human:"human-decided, 850 boxes",sfx:"sfx lettering, 1,818 boxes",handwritten:"handwritten, 1,039 boxes",adjusted:"box redrawn in review, 75 boxes"},
+     sn:{all:"all boxes, 2,939",agreed:"agreed by three LLMs, 2,104 boxes",human:"human-decided, 835 boxes",sfx:"sfx lettering, 1,802 boxes",handwritten:"handwritten, 1,019 boxes",adjusted:"box redrawn in review, 72 boxes"},
      subset:"Subset",more:"More models",vs:"vs.",ned:"1 − NED",
      legend:{ours:"By the authors",hayai:"Hayai family (AR)",other:"Other"},
      note:"Scores from batch = 1 outputs. ",
      note2:"Main scores use RIN v1.2 (reading-invariant normalization), as in JMangaBench_Read. Triangles at an edge: value beyond the axis range.",
      card:{acc:"Accuracy (batch = 1)",comp:"Score",cer:"CER",em:"Exact match",nfkc:"Exact match (NFKC)",
            subs:"Subsets: 1 − NED / CER / EM",params:"params"},
-     ttitle:"Full results",tfoot:"Accuracy columns: batch = 1 outputs, selected subset. * LLM readers whose agreed reading defines 2,130 of the labels and whose readings were shown in review; listed for reference, not ranked. Rows marked · are shown with “More models”. PaddleOCR-VL-For-Manga was not measured for this version.",
+     ttitle:"Full results",tfoot:"Accuracy columns: batch = 1 outputs, selected subset. * LLM readers whose agreed reading defines 2,104 of the labels and whose readings were shown in review; listed for reference, not ranked. Rows marked · are shown with “More models”. PaddleOCR-VL-For-Manga was not measured for this version.",
      cols:["Model","Type","Params (M)","SCORE","CER %","EM %","EM NFKC %"]},
  zh:{xl:"参数量（百万，对数坐标）  ←  更小",
      y:{score:"得分",cer:"CER",em:"完全匹配",em_nfkc:"完全匹配（NFKC）"},
      yl:{score:"得分（全部框 1 − NED 平均）",cer:"CER（%）——越低越好，纵轴已翻转",em:"完全匹配（%）",em_nfkc:"仅做 NFKC 后的完全匹配（%）"},
      yt:{score:"准确率",cer:"CER",em:"完全匹配",em_nfkc:"完全匹配（NFKC）"},
      s:{all:"全部",agreed:"三家一致",human:"人工裁定",sfx:"拟声字",handwritten:"手写",adjusted:"调整过框"},
-     sn:{all:"全部 2,980 框",agreed:"三家 LLM 一致 2,130 框",human:"人工裁定 850 框",sfx:"拟声字 1,818 框",handwritten:"手写 1,039 框",adjusted:"审核时重画框 75 框"},
+     sn:{all:"全部 2,939 框",agreed:"三家 LLM 一致 2,104 框",human:"人工裁定 835 框",sfx:"拟声字 1,802 框",handwritten:"手写 1,019 框",adjusted:"审核时重画框 72 框"},
      subset:"板块",more:"更多模型",vs:"与",ned:"1 − NED",
      legend:{ours:"本评测集作者的模型",hayai:"Hayai 系列（AR）",other:"其他"},
      note:"分数取 batch = 1 的输出。",
      note2:"主分数使用 RIN v1.2（阅读等价归一化），与 JMangaBench_Read 相同。边缘的三角：数值超出坐标范围。",
      card:{acc:"准确率（batch = 1）",comp:"得分",cer:"CER",em:"完全匹配",nfkc:"完全匹配（NFKC）",
            subs:"板块：1 − NED / CER / EM",params:"参数"},
-     ttitle:"完整成绩",tfoot:"准确率各列：batch = 1 输出，所选板块。* LLM 识别器：2,130 个标签就是三家一致的读法，审核时也展示了它们的读法，仅供参考，不参与排名。带 · 的行在勾选“更多模型”后显示。PaddleOCR-VL-For-Manga 本版本未测。",
+     ttitle:"完整成绩",tfoot:"准确率各列：batch = 1 输出，所选板块。* LLM 识别器：2,104 个标签就是三家一致的读法，审核时也展示了它们的读法，仅供参考，不参与排名。带 · 的行在勾选“更多模型”后显示。PaddleOCR-VL-For-Manga 本版本未测。",
      cols:["模型","架构","参数量（M）","SCORE","CER %","EM %","EM NFKC %"]}};
 const YOUT = new Set(["manga_ocr"]);
 const XMIN = 1, XMAX = 1500, XTICKS = [1,2,5,10,20,50,100,200,500,1000];

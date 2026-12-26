@@ -18,7 +18,7 @@ SHORT = {"PaddleOCR-VL-1.6 manga LoRA v6": "PaddleOCR-VL LoRA v6", "Hayai v2.7 S
          "PaddleOCR-VL-1.6 manga LoRA v8_preview": "PaddleOCR-VL LoRA v8_preview"}
 rows = [r for r in json.load(open(D / "interactive_data.json")) if not r["more"]]
 for r in rows: r["label"] = SHORT.get(r["name"], r["name"])
-SUB = "JMangaBench_Hard v1.1  ·  2,980 text boxes"
+SUB = "JMangaBench_Hard v1.2  ·  2,939 text boxes"
 
 MOCR = next(r["score"] for r in rows if r["id"] == "manga_ocr")
 XT = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]

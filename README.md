@@ -21,8 +21,8 @@ Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scor
 | # | Model | Arch | Params | Score ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ |
 |---|---|---|---|---|---|---|---|
 | 1 | manga-ocr-charspot-v2-base † ◇ ◆ | CharDet | 47.2M | **97.50** | 2.77 | 92.92 | 92.48 |
-| 2 | manga-ocr-charspot-v2-small † ◇ ◆ | CharDet | 10.3M | **96.78** | 3.49 | 90.97 | 90.54 |
-| 3 | Hayai v2.7 Supernova p256 | AR | 158M | **96.76** | 4.14 | 90.70 | 90.44 |
+| 2 | Hayai v2.7 Supernova auto | AR | 158M | **97.03** | 3.34 | 91.28 | 90.94 |
+| 3 | manga-ocr-charspot-v2-small † ◇ ◆ | CharDet | 10.3M | **96.78** | 3.49 | 90.97 | 90.54 |
 | 4 | manga-ocr-ar-experimental † ‡ | AR | 131M | **96.55** | 4.22 | 90.10 | 89.83 |
 | 5 | manga-ocr-charspot-v2-tiny † ◇ ◆ | CharDet | 5.3M | **96.52** | 3.90 | 90.03 | 89.56 |
 | 6 | manga-ocr-charspot-v2-nano † ◇ ◆ | CharDet | 1.9M | **95.10** | 5.63 | 86.34 | 85.47 |
@@ -80,8 +80,8 @@ Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scor
 | Model | agreed (2,130) | human (850) | sfx lettering (1,818) | handwritten (1,039) | box adjusted (75) |
 |---|---|---|---|---|---|
 | manga-ocr-charspot-v2-base | 95.59 | 86.24 | 94.17 | 91.72 | 84.00 |
+| Hayai v2.7 Supernova auto | 95.63 | 80.35 | 92.35 | 90.18 | 73.33 |
 | manga-ocr-charspot-v2-small | 94.27 | 82.71 | 92.68 | 89.03 | 78.67 |
-| Hayai v2.7 Supernova p256 | 95.45 | 78.82 | 91.86 | 89.70 | 73.33 |
 | manga-ocr-ar-experimental | 95.40 | 76.82 | 91.09 | 89.32 | 73.33 |
 | manga-ocr-charspot-v2-tiny | 93.71 | 80.82 | 92.02 | 87.97 | 78.67 |
 | manga-ocr-charspot-v2-nano | 90.47 | 76.00 | 89.44 | 82.58 | 74.67 |
@@ -245,7 +245,7 @@ $$s_i = 1 - \frac{\mathrm{ED}(p_i, g_i)}{\max(|p_i|, |g_i|)}, \qquad \text{Score
 |---|---|---|
 | manga-ocr-ar-experimental † | [muscgab/manga-ocr-ar-experimental](https://huggingface.co/muscgab/manga-ocr-ar-experimental), tag `ema106k` | fp16; the inference code released with the model (CUDA graph for the decoder step) |
 | ns3-98k † | [ns3-98k](https://huggingface.co/muscgab/manga-ocr-ar-experimental/tree/ns3-98k) | FP16, CUDA graphs for encoding and decoding |
-| Hayai v2.7 Supernova p256 | [Supernova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/517bdeeb64b68c08939e12f7211e99943c1e1640) | 256 patches, FP16 CUDA Graph |
+| Hayai v2.7 Supernova auto | [Supernova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/d57661b3e03e3b60f2814a1c039b31e06091f8b0) | model card default `max_patches="auto"`, the model's own generation code, FP16 CUDA Graph; weights as published on 2026-12-26 |
 | manga-ocr-base-CPT-flex † | [muscgab/manga-ocr-base-CPT-flex](https://huggingface.co/muscgab/manga-ocr-base-CPT-flex) | encoder fp16, decoder fp32; the CUDA path of the released package |
 | manga-ocr-nar-small † | [muscgab/manga-ocr-nar-small](https://huggingface.co/muscgab/manga-ocr-nar-small) | fp16; the CUDA backend released with the model |
 | manga-ocr-nar-small-distil † | [muscgab/manga-ocr-nar-small-distil](https://huggingface.co/muscgab/manga-ocr-nar-small-distil) | fp16 with simulated int8; the CUDA backend released with the model |
@@ -302,7 +302,7 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 | `speed/` | speed-test scripts (archive, no longer updated) |
 | `results/` | raw speed results per model (archive, no longer updated) |
 | `figures/`, `docs/` | chart scripts, static charts and the interactive leaderboard |
-| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | crop images at original resolution: `crops/<key>.png`, with `crops/metadata.jsonl` (Hugging Face: v1.1, 2,980 crops; ModelScope: still v1.0, with the v1.0 labels; `data/gt.jsonl` here is v1.1) |
+| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | crop images at original resolution: `crops/<key>.png`, with `crops/metadata.jsonl` (both v1.1; Hugging Face has all 2,980 crops, ModelScope 2,950, because its content review removed 30) |
 
 `gt.jsonl` fields: `key`, `file`, `text`, `text_rin`, `n_chars`, `review` (`consensus` / `human`), `box_edited`, `xyxy`, `xyxy_yolo`, `crop_wh`, `page_id`, `box`, `rating`, `visual_style`, `orientation`, `sol_role`, `sol_font`, `review_sec`.
 
@@ -310,13 +310,15 @@ For evaluation only. Do not use for training.
 
 ## Version history
 
+**2026-12-26 (v1.1, Hayai v2.7).** Hayai v2.7 Supernova re-run with the weights now published ([`d57661b`](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/d57661b3e03e3b60f2814a1c039b31e06091f8b0)) and the model card's default `max_patches="auto"`: score 96.76 → 97.03, CER 4.14 → 3.34, EM 90.70 → 91.28. The previous row used the weights of [`517bdee`](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/517bdeeb64b68c08939e12f7211e99943c1e1640) with 256 patches; its predictions stay in `data/predictions/`.
+
 **2026-12-26 (v1.1, models).** manga-ocr-charspot-v2-base, -small, -tiny and -nano added (accuracy only; `model.onnx`, fp32, on a CPU). Speed columns, the speed section and the speed charts removed from the README and web page (reason above); the chart now plots the score against parameter count. `speed/` and `results/` are kept as an archive. No box, label or scoring change.
 
 **v1.1 (2026-12-12).** An outside list flagged 80 boxes whose label differed from an OCR model's reading; the readings in the list are identical to those of Hayai v2.7 Supernova p256 on 69 of the 80 boxes. The reviewer decided each of the 80 boxes from the crop; the review page also showed the list's OCR reading and its suggested correction (65 boxes had one), pre-filled as the new label. Result: 37 labels corrected (36 equal the suggestion), 35 boxes removed and 8 labels kept. The 45 kept boxes count as human-decided from v1.1 on (11 of them were agreed boxes). The set goes from 3,015 to 2,980 boxes (agreed 2,130, human 850) on 1,337 pages. Every score was recomputed on v1.1 from the same model outputs; no model was rerun, and the speed results are those measured on the 3,015 v1.0 crops.
 
 - Only boxes flagged from one model's readings were re-checked. The corrections therefore help that model and models that read like it most; a wrong label that this model reads the same way would not have been flagged.
 - `data/changes_v1.1.jsonl` lists the 80 boxes with the old and new labels.
-- Hugging Face holds v1.1 (2,980 crops, v1.1 metadata). ModelScope is not updated and still holds v1.0; if you use it, score against `data/gt.jsonl` from this repository (crops of removed boxes are not scored).
+- Hugging Face holds v1.1 (2,980 crops, v1.1 metadata). ModelScope was updated to v1.1 on 2026-12-26 (v1.1 metadata, the 35 removed crops deleted); its content review had removed 30 of the remaining 2,980 crops, so use Hugging Face for full-benchmark scores.
 - v1.0 labels and scores: commit `e6c1d4e`.
 
 ## Corrections

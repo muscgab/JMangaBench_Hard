@@ -14,7 +14,7 @@ plt.rcParams["font.family"] = ["Helvetica Neue", "Arial", "sans-serif"]
 SURF, INK, INK2, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#a3a29c", "#e9e8e3"
 COL = {"ours": "#2a78d6", "hayai": "#eb6834", "other": "#8a8984"}
 NAME = {"ours": "By the authors", "hayai": "Hayai family (AR)", "other": "Other"}
-SHORT = {"PaddleOCR-VL-1.6 manga LoRA v6": "PaddleOCR-VL LoRA v6", "Hayai v2.7 Supernova p256": "Supernova p256", "Hayai v2.5 Nova p256": "Nova p256", "Hayai v2.5 Nova p384": "Nova p384", "Hayai v2.5 Nova p512": "Nova p512",
+SHORT = {"PaddleOCR-VL-1.6 manga LoRA v6": "PaddleOCR-VL LoRA v6", "Hayai v2.7 Supernova auto": "Supernova auto", "Hayai v2.5 Nova p256": "Nova p256", "Hayai v2.5 Nova p384": "Nova p384", "Hayai v2.5 Nova p512": "Nova p512",
          "PaddleOCR-VL-1.6 manga LoRA v8_preview": "PaddleOCR-VL LoRA v8_preview"}
 rows = [r for r in json.load(open(D / "interactive_data.json")) if not r["more"]]
 for r in rows: r["label"] = SHORT.get(r["name"], r["name"])
@@ -26,7 +26,7 @@ YLIM, YT = (80, 98.6), list(range(80, 99, 2))
 V = "charspot_v2_"
 # label offsets in points
 LAB = {V + "base": (-10, 22), V + "small": (-22, 20), V + "tiny": (-30, 8), V + "nano": (24, -10),
-       "hayai_supernova_p256": (20, 16), "ar_exp": (-10, -22), "paddleocr_vl_1_6_manga_lora_v8_preview": (-20, 20),
+       "hayai_supernova_auto": (20, 16), "ar_exp": (-10, -22), "paddleocr_vl_1_6_manga_lora_v8_preview": (-20, 20),
        "paddleocr_vl_1_6_manga_lora_v6": (-22, -18), "cpt_flex": (-8, 24), "nar_small": (-22, -16), "charspot_small": (-30, 14),
        "hayai_nova_p256": (-22, -10), "preview": (22, 4), "nar_small_distil": (-26, -12), "charspot_nano": (20, -14),
        "hayai_v2": (24, -8), "baberu_v12": (-24, -12), "manga_ocr": (20, 16)}

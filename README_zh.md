@@ -21,8 +21,8 @@ JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/musc
 | # | 模型 | 架构 | 参数量 | 得分 ↑ | CER % ↓ | EM % ↑ | EM NFKC % ↑ |
 |---|---|---|---|---|---|---|---|
 | 1 | manga-ocr-charspot-v2-base † ◇ ◆ | CharDet | 47.2M | **97.50** | 2.77 | 92.92 | 92.48 |
-| 2 | manga-ocr-charspot-v2-small † ◇ ◆ | CharDet | 10.3M | **96.78** | 3.49 | 90.97 | 90.54 |
-| 3 | Hayai v2.7 Supernova p256 | AR | 158M | **96.76** | 4.14 | 90.70 | 90.44 |
+| 2 | Hayai v2.7 Supernova auto | AR | 158M | **97.03** | 3.34 | 91.28 | 90.94 |
+| 3 | manga-ocr-charspot-v2-small † ◇ ◆ | CharDet | 10.3M | **96.78** | 3.49 | 90.97 | 90.54 |
 | 4 | manga-ocr-ar-experimental † ‡ | AR | 131M | **96.55** | 4.22 | 90.10 | 89.83 |
 | 5 | manga-ocr-charspot-v2-tiny † ◇ ◆ | CharDet | 5.3M | **96.52** | 3.90 | 90.03 | 89.56 |
 | 6 | manga-ocr-charspot-v2-nano † ◇ ◆ | CharDet | 1.9M | **95.10** | 5.63 | 86.34 | 85.47 |
@@ -80,8 +80,8 @@ JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/musc
 | 模型 | 三家一致 (2,130) | 人工裁定 (850) | 拟声字 (1,818) | 手写 (1,039) | 调整过框 (75) |
 |---|---|---|---|---|---|
 | manga-ocr-charspot-v2-base | 95.59 | 86.24 | 94.17 | 91.72 | 84.00 |
+| Hayai v2.7 Supernova auto | 95.63 | 80.35 | 92.35 | 90.18 | 73.33 |
 | manga-ocr-charspot-v2-small | 94.27 | 82.71 | 92.68 | 89.03 | 78.67 |
-| Hayai v2.7 Supernova p256 | 95.45 | 78.82 | 91.86 | 89.70 | 73.33 |
 | manga-ocr-ar-experimental | 95.40 | 76.82 | 91.09 | 89.32 | 73.33 |
 | manga-ocr-charspot-v2-tiny | 93.71 | 80.82 | 92.02 | 87.97 | 78.67 |
 | manga-ocr-charspot-v2-nano | 90.47 | 76.00 | 89.44 | 82.58 | 74.67 |
@@ -245,7 +245,7 @@ $$s_i = 1 - \frac{\mathrm{ED}(p_i, g_i)}{\max(|p_i|, |g_i|)}, \qquad \text{得�
 |---|---|---|
 | manga-ocr-ar-experimental † | [muscgab/manga-ocr-ar-experimental](https://huggingface.co/muscgab/manga-ocr-ar-experimental)，标签 `ema106k` | fp16；随模型发布的推理代码（解码步用 CUDA graph） |
 | ns3-98k † | [ns3-98k](https://huggingface.co/muscgab/manga-ocr-ar-experimental/tree/ns3-98k) | FP16，编码与解码 CUDA Graph |
-| Hayai v2.7 Supernova p256 | [Supernova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/517bdeeb64b68c08939e12f7211e99943c1e1640) | 256 patch，FP16 CUDA Graph |
+| Hayai v2.7 Supernova auto | [Supernova](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/d57661b3e03e3b60f2814a1c039b31e06091f8b0) | 模型卡默认的 `max_patches="auto"`，模型自带的生成代码，FP16 CUDA Graph；2026-12-26 时的权重 |
 | manga-ocr-base-CPT-flex † | [muscgab/manga-ocr-base-CPT-flex](https://huggingface.co/muscgab/manga-ocr-base-CPT-flex) | 编码器 fp16，解码器 fp32；发布包的 CUDA 路径 |
 | manga-ocr-nar-small † | [muscgab/manga-ocr-nar-small](https://huggingface.co/muscgab/manga-ocr-nar-small) | fp16；随模型发布的 CUDA 后端 |
 | manga-ocr-nar-small-distil † | [muscgab/manga-ocr-nar-small-distil](https://huggingface.co/muscgab/manga-ocr-nar-small-distil) | fp16 模拟 int8；随模型发布的 CUDA 后端 |
@@ -302,7 +302,7 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 | `speed/` | 测速脚本（存档，不再更新） |
 | `results/` | 各模型原始测速结果（存档，不再更新） |
 | `figures/`、`docs/` | 图表脚本、静态图和交互式榜单 |
-| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | 原分辨率裁图：`crops/<key>.png`，附 `crops/metadata.jsonl`（Hugging Face 为 v1.1，2,980 张裁图；ModelScope 仍是 v1.0，附 v1.0 标签；本仓库 `data/gt.jsonl` 为 v1.1） |
+| [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | 原分辨率裁图：`crops/<key>.png`，附 `crops/metadata.jsonl`（两处都是 v1.1；Hugging Face 有全部 2,980 张裁图，ModelScope 有 2,950 张，另外 30 张被平台审核撤下） |
 
 `gt.jsonl` 字段：`key`、`file`、`text`、`text_rin`、`n_chars`、`review`（`consensus` / `human`）、`box_edited`、`xyxy`、`xyxy_yolo`、`crop_wh`、`page_id`、`box`、`rating`、`visual_style`、`orientation`、`sol_role`、`sol_font`、`review_sec`。
 
@@ -310,13 +310,15 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 
 ## 版本记录
 
+**2026-12-26（v1.1，Hayai v2.7）。** Hayai v2.7 Supernova 用现在公开的权重（[`d57661b`](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/d57661b3e03e3b60f2814a1c039b31e06091f8b0)）和模型卡默认的 `max_patches="auto"` 重跑：得分 96.76 → 97.03，CER 4.14 → 3.34，EM 90.70 → 91.28。原来那行用的是 [`517bdee`](https://huggingface.co/JustANormalTinkerer/hayai-ocr-v2.7-supernova/tree/517bdeeb64b68c08939e12f7211e99943c1e1640) 的权重和 256 patch，预测文件仍在 `data/predictions/`。
+
 **2026-12-26（v1.1，模型）。** 新增 manga-ocr-charspot-v2-base、-small、-tiny、-nano（只测准确率；`model.onnx`，fp32，CPU）。README 和网页删去速度列、测速章节和速度图（原因见上文），图改为得分对参数量。`speed/` 与 `results/` 保留存档。框、标签和评分不变。
 
 **v1.1（2026-12-12）。** 一份外部问题清单指出 80 个框的标签与某个 OCR 模型的读法不同；清单里的读法与 Hayai v2.7 Supernova p256 在其中 69 框上完全相同。审核者对照裁图逐框裁定；审核页面同时展示清单里的 OCR 读法和建议修正（65 框有建议），并把建议修正预填为新标签。结果：改正标签 37 个（其中 36 个与建议相同），删除 35 框，标签不变 8 个。保留的 45 框从 v1.1 起计为人工裁定（其中 11 框原属三家一致）。全集从 3,015 框变为 2,980 框（三家一致 2,130，人工裁定 850），来自 1,337 页。所有成绩都用原有模型输出在 v1.1 上重算，没有重跑模型；速度仍是在 v1.0 的 3,015 张裁图上测得的结果。
 
 - 只复核了按一个模型的读法挑出的框，所以这次修正对该模型以及读法与它相近的模型最有利；该模型读法与标签相同的错误标签不会被这份清单发现。
 - `data/changes_v1.1.jsonl` 列出这 80 框及其新旧标签。
-- Hugging Face 已更新为 v1.1（2,980 张裁图和 v1.1 元数据）。ModelScope 未更新，仍是 v1.0；使用 ModelScope 的数据时请用本仓库的 `data/gt.jsonl` 打分（被删除框的裁图不计分）。
+- Hugging Face 已更新为 v1.1（2,980 张裁图和 v1.1 元数据）。ModelScope 于 2026-12-26 更新为 v1.1（v1.1 元数据，删去 35 张已移除框的裁图）；剩下的 2,980 张里有 30 张被平台审核撤下，算整卷成绩请用 Hugging Face。
 - v1.0 的标签与成绩：commit `e6c1d4e`。
 
 ## 纠错

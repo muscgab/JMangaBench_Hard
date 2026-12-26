@@ -9,7 +9,7 @@ D = Path(__file__).resolve().parent
 rows = json.load(open(D / "interactive_data.json")); llm = json.load(open(D / "llm_rows.json"))
 NOTES = {
     "ns3-98k": ["Experimental release by the authors. Selected on JMangaBench_Hard. FP16 and CUDA graphs for encoding and decoding.", "本评测作者发布的实验模型，按 JMangaBench_Hard 选点。FP16，编码和解码使用 CUDA Graph。"],
-    "hayai_supernova_p256": ["Hayai OCR v2.7 Supernova release. Official preprocessing, 256 patches and FP16 CUDA Graph decoding.", "Hayai OCR v2.7 Supernova 正式版。官方预处理，256 patch，FP16 CUDA Graph 解码。"],
+    "hayai_supernova_auto": ["Weights published as of 2026-12-26, model card default max_patches=\"auto\", the model's own generation code, FP16 CUDA Graph.", "2026-12-26 时公开的权重，模型卡默认的 max_patches=\"auto\"，模型自带的生成代码，FP16 CUDA Graph。"],
 "ar_exp": ["By the authors. Experimental release: muscgab/manga-ocr-ar-experimental, tag ema106k (ViT-B encoder + 2-layer autoregressive decoder). fp16; outputs equal fp32 on 3,014 of 3,015 boxes.", "本评测集作者的实验性发布：muscgab/manga-ocr-ar-experimental，标签 ema106k（ViT-B 编码器 + 2 层自回归解码器）。fp16；与 fp32 输出在 3,015 框中 3,014 框相同。"],
          "nar_small": ["By the authors. Released: muscgab/manga-ocr-nar-small.", "本评测集作者的模型。已发布：muscgab/manga-ocr-nar-small。"],
          "nar_small_r16": ["By the authors. Experimental model, weights on the r16 branch of muscgab/manga-ocr-nar-small. Listed without a rank.", "本评测集作者的实验模型，权重在 muscgab/manga-ocr-nar-small 的 r16 分支。列出但不排名。"],

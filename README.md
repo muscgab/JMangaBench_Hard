@@ -1,6 +1,6 @@
 # JMangaBench_Hard v1.2 — a hard-text Japanese manga OCR benchmark
 
-[English](README.md) | [中文](README_zh.md) · [Interactive leaderboard](https://muscgab.github.io/JMangaBench_Hard/) · Dataset (images): [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) · [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard)
+[English](README.md) | [中文](README_zh.md) · Dataset (images): [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) · [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard)
 
 JMangaBench_Hard evaluates OCR models on the text that [JMangaBench_Read](https://github.com/muscgab/JMangaBench_Read) leaves out or rarely contains: sound effects drawn into the artwork, stylised and decorative lettering, titles, and handwriting. It is a companion to Read and uses the same page pool, normalization and model setups.
 
@@ -97,12 +97,6 @@ Ranked by score (mean 1 − normalized edit distance, defined in [Scoring](#scor
 | Hayai v2.1 | 73.57 | 39.16 | 59.60 | 69.68 | 41.67 |
 | baberuOCR v1.2 | 74.10 | 40.12 | 62.99 | 66.54 | 48.61 |
 | mangaOCR | 39.26 | 12.69 | 23.42 | 43.96 | 19.44 |
-
-### Accuracy
-
-Click the chart to open the interactive version (subsets: all / agreed / human-decided / sfx lettering / handwritten / box adjusted). Use "More models" to show experimental models and additional configurations.
-
-[![Score vs. parameter count](figures/accuracy_params.png)](https://muscgab.github.io/JMangaBench_Hard/)
 
 ### Why speed was removed
 
@@ -302,7 +296,6 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 | `eval/` | scoring script and RIN normalization code |
 | `speed/` | speed-test scripts (archive, no longer updated) |
 | `results/` | raw speed results per model (archive, no longer updated) |
-| `figures/`, `docs/` | chart scripts, static charts and the interactive leaderboard |
 | [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | crop images at original resolution: `crops/<key>.png`, with `crops/metadata.jsonl` (both v1.2; Hugging Face has all 2,939 crops, ModelScope 2,910, because its content review removed 29) |
 
 `gt.jsonl` fields: `key`, `file`, `text`, `text_rin`, `n_chars`, `review` (`consensus` / `human`), `box_edited`, `xyxy`, `xyxy_yolo`, `crop_wh`, `page_id`, `box`, `rating`, `visual_style`, `orientation`, `sol_role`, `sol_font`, `review_sec`.
@@ -310,6 +303,8 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 For evaluation only. Do not use for training.
 
 ## Version history
+
+**2026-12-26 (v1.2, page).** The chart of the score against parameter count and the interactive leaderboard (web page) removed, with the scripts that drew them; the tables above stay. Last version with both: commit `ed630ac`. No box, label, prediction or score change.
 
 **v1.2 (2026-12-26).** The labels were checked again, and a human decided 113 boxes: 7 labels corrected, 41 boxes removed, 65 kept. The set goes from 2,980 to 2,939 boxes (agreed 2,104, human 835) on 1,327 pages. The 72 boxes corrected or kept count as human-decided from v1.2 on (5 of them were agreed boxes). RIN and all predictions are unchanged; every score was recomputed.
 

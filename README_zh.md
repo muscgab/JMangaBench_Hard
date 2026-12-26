@@ -1,6 +1,6 @@
 # JMangaBench_Hard v1.2：日文漫画难文字 OCR 评测集
 
-[English](README.md) | [中文](README_zh.md) · [交互式榜单](https://muscgab.github.io/JMangaBench_Hard/) · 数据集（图片）：[Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) · [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard)
+[English](README.md) | [中文](README_zh.md) · 数据集（图片）：[Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) · [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard)
 
 JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/muscgab/JMangaBench_Read) 不收录或很少出现的文字上的表现：画进画面里的拟声词、风格化与装饰字体、标题和手写字。它是 Read 的姊妹集，页面池、归一化规则和参评模型设置都与 Read 相同。
 
@@ -97,12 +97,6 @@ JMangaBench_Hard 评测 OCR 模型在 [JMangaBench_Read](https://github.com/musc
 | Hayai v2.1 | 73.57 | 39.16 | 59.60 | 69.68 | 41.67 |
 | baberuOCR v1.2 | 74.10 | 40.12 | 62.99 | 66.54 | 48.61 |
 | mangaOCR | 39.26 | 12.69 | 23.42 | 43.96 | 19.44 |
-
-### 准确率
-
-点击图表打开交互版（板块：全部 / 三家一致 / 人工裁定 / 拟声字 / 手写 / 调整过框）。勾选“更多模型”可查看实验模型和其他配置。
-
-[![得分与参数量](figures/accuracy_params.png)](https://muscgab.github.io/JMangaBench_Hard/)
 
 ### 为什么不再列速度
 
@@ -302,7 +296,6 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 | `eval/` | 评分脚本和 RIN 归一化代码 |
 | `speed/` | 测速脚本（存档，不再更新） |
 | `results/` | 各模型原始测速结果（存档，不再更新） |
-| `figures/`、`docs/` | 图表脚本、静态图和交互式榜单 |
 | [Hugging Face](https://huggingface.co/datasets/muscgab/JMangaBench_Hard) / [ModelScope](https://www.modelscope.cn/datasets/muscgab/JMangaBench_Hard) | 原分辨率裁图：`crops/<key>.png`，附 `crops/metadata.jsonl`（两处都是 v1.2；Hugging Face 有全部 2,939 张裁图，ModelScope 有 2,910 张，另外 29 张被平台审核撤下） |
 
 `gt.jsonl` 字段：`key`、`file`、`text`、`text_rin`、`n_chars`、`review`（`consensus` / `human`）、`box_edited`、`xyxy`、`xyxy_yolo`、`crop_wh`、`page_id`、`box`、`rating`、`visual_style`、`orientation`、`sol_role`、`sol_font`、`review_sec`。
@@ -310,6 +303,8 @@ python eval/score.py --pred my_preds.jsonl --name my_model --out results/my_mode
 仅用于评测，请勿用于训练。
 
 ## 版本记录
+
+**2026-12-26（v1.2，页面）。** 撤下得分与参数量的图、交互式榜单（网页）和画图脚本，上面的表格保留。最后一个带图和网页的版本：提交 `ed630ac`。框、标签、预测和成绩不变。
 
 **v1.2（2026-12-26）。** 重新检查了标签，由人工决定 113 框：改正 7 个标签，删除 41 框，保留 65 框。全集从 2,980 框变为 2,939 框（三家一致 2,104，人工裁定 835），来自 1,327 页。改正和保留的 72 框从 v1.2 起计为人工裁定（其中 5 框原属三家一致）。RIN 和全部预测不变，所有成绩重新计算。
 
